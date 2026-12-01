@@ -8,12 +8,8 @@ import pytest
 import torch
 from omegaconf import DictConfig, OmegaConf
 
-th = pytest.importorskip("torch_harmonics")
-if not hasattr(th, "as_grid"):
-    pytest.skip("torch-harmonics without grid descriptors", allow_module_level=True)
-
-from autosim.cli import build_simulator  # noqa: E402
-from autosim.experimental.simulations.shallow_water_sphere import (  # noqa: E402
+from autosim.cli import build_simulator
+from autosim.experimental.simulations.shallow_water_sphere import (
     SphericalShallowWater,
 )
 

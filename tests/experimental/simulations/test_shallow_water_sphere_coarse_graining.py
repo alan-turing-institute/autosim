@@ -7,11 +7,7 @@ import math
 import pytest
 import torch
 
-th = pytest.importorskip("torch_harmonics")
-if not hasattr(th, "as_grid"):
-    pytest.skip("torch-harmonics without grid descriptors", allow_module_level=True)
-
-from autosim.experimental.simulations.shallow_water_sphere import (  # noqa: E402
+from autosim.experimental.simulations.shallow_water_sphere import (
     SphericalShallowWater,
     fields_to_spectral,
     spectral_to_fields,

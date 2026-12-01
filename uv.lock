@@ -10,6 +10,12 @@ resolution-markers = [
     "python_full_version < '3.11' and sys_platform != 'linux' and sys_platform != 'win32'",
 ]
 
+[[manifest.dependency-metadata]]
+name = "torch-harmonics"
+version = "0.9.4.dev32+gc9bc3b8f3"
+requires-dist = ["torch>=2.9.0", "numpy>=1.22.4"]
+requires-python = ">=3.11"
+
 [[package]]
 name = "accessible-pygments"
 version = "0.0.5"

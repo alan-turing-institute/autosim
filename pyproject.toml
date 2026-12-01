@@ -144,3 +144,12 @@ autoemulate = { git = "https://github.com/alan-turing-institute/autoemulate.git"
 torch = [
   { index = "pytorch-cu126", extra = "cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]
+
+[tool.uv.extra-build-dependencies]
+torch-harmonics = [{ requirement = "torch", match-runtime = true }]
+
+[[tool.uv.dependency-metadata]]
+name = "torch-harmonics"
+version = "0.9.4.dev32+gc9bc3b8f3"
+requires-python = ">=3.11"
+requires-dist = ["torch>=2.9.0", "numpy>=1.22.4"]

@@ -6,14 +6,10 @@ import math
 
 import pytest
 import torch
+import torch_harmonics as th  # pyright: ignore[reportMissingImports]
 
 from autosim.era5 import Era5Fields, era5_hours, load_era5_fields
-
-th = pytest.importorskip("torch_harmonics")
-if not hasattr(th, "as_grid"):
-    pytest.skip("torch-harmonics without grid descriptors", allow_module_level=True)
-
-from autosim.experimental.simulations.shallow_water_sphere import (  # noqa: E402
+from autosim.experimental.simulations.shallow_water_sphere import (
     ERA5_RANGES,
     DampingSettings,
     SphereShallowWaterDynamics,
@@ -23,7 +19,7 @@ from autosim.experimental.simulations.shallow_water_sphere import (  # noqa: E40
     era5_source_dynamics,
     shallow_water_tendencies,
 )
-from autosim.experimental.simulations.shallow_water_sphere import (  # noqa: E402
+from autosim.experimental.simulations.shallow_water_sphere import (
     simulator as simulator_module,
 )
 
@@ -263,7 +259,6 @@ def test_store_gives_the_w92_case_7_state():
     Measured: z500 / g has an area mean of 5630 m and a maximum of 5904 m; the
     balanced fluid depth at lmax = 22 is MEASURED_DEPTH.
     """
-    pytest.importorskip("xarray")
     hours = era5_hours("1978-12-21T00")
     fields = load_era5_fields(torch.tensor([hours]))
     assert fields.geopotential.shape == (1, 721, 1440)
