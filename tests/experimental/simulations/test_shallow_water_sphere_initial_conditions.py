@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import math
+import sys
 
 import pytest
 import torch
+
+if sys.version_info < (3, 11):
+    pytest.skip("torch-harmonics requires Python >= 3.11", allow_module_level=True)
+
 import torch_harmonics as th  # pyright: ignore[reportMissingImports]
 
 from autosim.experimental.simulations.shallow_water_sphere import (

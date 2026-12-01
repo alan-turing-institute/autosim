@@ -3,12 +3,18 @@
 from __future__ import annotations
 
 import math
+import sys
 
 import pytest
 import torch
-import torch_harmonics as th  # pyright: ignore[reportMissingImports]
 
 from autosim.era5 import Era5Fields, era5_hours, load_era5_fields
+
+if sys.version_info < (3, 11):
+    pytest.skip("torch-harmonics requires Python >= 3.11", allow_module_level=True)
+
+import torch_harmonics as th  # pyright: ignore[reportMissingImports]
+
 from autosim.experimental.simulations.shallow_water_sphere import (
     ERA5_RANGES,
     DampingSettings,
