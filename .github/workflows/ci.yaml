@@ -50,7 +50,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          uv sync --extra cu126 --extra dev --extra zarr
+          uv sync --extra cu126 --extra dev --extra zarr --extra spherical --extra era5
 
       - name: Run prek
         run: |
