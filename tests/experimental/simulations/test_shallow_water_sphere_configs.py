@@ -9,8 +9,11 @@ import pytest
 import torch
 from omegaconf import DictConfig, OmegaConf
 
-if sys.version_info < (3, 11):
-    pytest.skip("torch-harmonics requires Python >= 3.11", allow_module_level=True)
+if sys.version_info < (3, 11) or sys.platform == "win32":
+    pytest.skip(
+        "torch-harmonics requires Python >= 3.11 and does not build on Windows",
+        allow_module_level=True,
+    )
 
 from autosim.cli import build_simulator
 from autosim.experimental.simulations.shallow_water_sphere import (
