@@ -10,8 +10,11 @@ import torch
 
 from autosim.era5 import Era5Fields, era5_hours, load_era5_fields
 
-if sys.version_info < (3, 11):
-    pytest.skip("torch-harmonics requires Python >= 3.11", allow_module_level=True)
+if sys.version_info < (3, 11) or sys.platform == "win32":
+    pytest.skip(
+        "torch-harmonics requires Python >= 3.11 and does not build on Windows",
+        allow_module_level=True,
+    )
 
 import torch_harmonics as th  # pyright: ignore[reportMissingImports]
 
