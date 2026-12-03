@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>autosim.experimental.simulations.shallow_water_sphere.settings &#8212; AutoSim: simulation data generation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=7f8ff830"></script>
+    <script src="../../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/autosim/experimental/simulations/shallow_water_sphere/settings';</script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/AS.png" class="logo__image only-light" alt="AutoSim: simulation data generation - Home"/>
+    <img src="../../../../../_static/AS.png" class="logo__image only-dark pst-js-only" alt="AutoSim: simulation data generation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../../index.html">
+                    Welcome to AutoSim
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../installation.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../tutorials/index.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorials/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorials/visualize.html">Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorials/stratified.html">Stratified sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorials/synthetic.html">Synthetic performance datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../reference/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../reference/core/index.html">Core Modules</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/cli.html">autosim.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/device.html">autosim.device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/era5.html">autosim.era5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/logging.html">autosim.logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/types.html">autosim.types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/utils.html">autosim.utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/validation.html">autosim.validation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../reference/simulations/index.html">Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/base.html">autosim.simulations.base</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/index.html">Spatiotemporal Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/advection_diffusion.html">autosim.simulations.spatiotemporal.advection_diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/advection_diffusion_multichannel.html">autosim.simulations.spatiotemporal.advection_diffusion_multichannel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/gray_scott.html">autosim.simulations.spatiotemporal.gray_scott</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/gross_pitaevskii.html">autosim.simulations.spatiotemporal.gross_pitaevskii</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/navier_stokes_conditioned.html">autosim.simulations.spatiotemporal.navier_stokes_conditioned</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/reaction_diffusion.html">autosim.simulations.spatiotemporal.reaction_diffusion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/double_pendulum.html">autosim.simulations.double_pendulum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/epidemic.html">autosim.simulations.epidemic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/flow_problem.html">autosim.simulations.flow_problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/projectile.html">autosim.simulations.projectile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/seir.html">autosim.simulations.seir</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../reference/experimental/index.html">Experimental Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/burgers_1d.html">autosim.experimental.simulations.burgers_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/compressible_fluid.html">autosim.experimental.simulations.compressible_fluid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/hydrodynamics_2d.html">autosim.experimental.simulations.hydrodynamics_2d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/kuramoto_sivashinsky_1d.html">autosim.experimental.simulations.kuramoto_sivashinsky_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/lattice_boltzmann.html">autosim.experimental.simulations.lattice_boltzmann</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/shallow_water.html">autosim.experimental.simulations.shallow_water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/shallow_water_1d.html">autosim.experimental.simulations.shallow_water_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/shallow_water_sphere.html">autosim.experimental.simulations.shallow_water_sphere</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/alan-turing-institute/autosim" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/alan-turing-institute/autosim/issues/new?title=Issue%20on%20page%20%2F_modules/autosim/experimental/simulations/shallow_water_sphere/settings.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for autosim.experimental.simulations.shallow_water_sphere.settings</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Settings of the physical processes of ``SphericalShallowWater``, in user units.</span>
+
+<span class="sd">Each process is one argument of the simulator, and ``None`` leaves it out:</span>
+
+<span class="sd">- ``DampingSettings``: Newtonian relaxation of the height and linear drag on the wind;</span>
+<span class="sd">- ``SkebsSettings``: stochastic kinetic-energy backscatter, a vortical random pattern</span>
+<span class="sd">  (Berner et al. 2009);</span>
+<span class="sd">- ``GlobalBackscatterSettings`` and ``LocalBackscatterSettings``: the share of the</span>
+<span class="sd">  dissipated kinetic energy added to the energy rate of the SKEBS pattern, as its global</span>
+<span class="sd">  mean or as a field on the grid (Berner et al. 2009, eq. 13). The two can be combined;</span>
+<span class="sd">- ``SpptSettings``: stochastically perturbed physics tendencies of the drag and the</span>
+<span class="sd">  relaxation (Buizza et al. 1999; Palmer et al. 2009; Leutbecher et al. 2017);</span>
+<span class="sd">- ``PeriodicForcingSettings``: the daily and yearly height forcing of The Well&#39;s</span>
+<span class="sd">  PlanetSWE (Ohana et al. 2024);</span>
+<span class="sd">- ``Era5Settings``: the store and the orography of the ``&quot;era5&quot;`` family.</span>
+
+<span class="sd">Times are in hours here; the forcing module converts them to seconds. A field named in</span>
+<span class="sd">``SAMPLED_FIELDS`` can be sampled per simulation: its dotted name, such as</span>
+<span class="sd">``&quot;skebs.energy_rate&quot;``, is then a key of ``parameters_range`` and the value given here</span>
+<span class="sd">is not used.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">autosim.era5</span><span class="w"> </span><span class="kn">import</span> <span class="n">ERA5_CLIMATOLOGY_STORE</span><span class="p">,</span> <span class="n">ERA5_LEVEL</span><span class="p">,</span> <span class="n">ERA5_STORE</span>
+
+<span class="n">RELAXATION_TARGETS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;jet&quot;</span><span class="p">,</span> <span class="s2">&quot;era5_climatology&quot;</span><span class="p">)</span>
+
+<span class="c1"># Fields that parameters_range can sample, per argument of the simulator</span>
+<span class="n">SAMPLED_FIELDS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;damping&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;relaxation_time&quot;</span><span class="p">,</span> <span class="s2">&quot;relaxation_jet_speed&quot;</span><span class="p">,</span> <span class="s2">&quot;drag_time&quot;</span><span class="p">),</span>
+    <span class="s2">&quot;skebs&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;energy_rate&quot;</span><span class="p">,</span> <span class="s2">&quot;correlation_time&quot;</span><span class="p">,</span> <span class="s2">&quot;spectral_slope&quot;</span><span class="p">),</span>
+    <span class="s2">&quot;global_backscatter&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;fraction&quot;</span><span class="p">,),</span>
+    <span class="s2">&quot;local_backscatter&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;fraction&quot;</span><span class="p">,),</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="DampingSettings">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.DampingSettings">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DampingSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Newtonian relaxation of the height and linear drag on vorticity and divergence.</span>
+
+<span class="sd">    The relaxation pulls the geopotential of the fluid depth towards an equilibrium,</span>
+<span class="sd">    :math:`\partial_t \Phi = -(\Phi - \Phi_\text{eq})/\tau_\text{relax}`, and the drag</span>
+<span class="sd">    damps the wind, :math:`\partial_t \zeta = -\zeta/\tau_\text{drag}` (the same for</span>
+<span class="sd">    the divergence). With both, a jet relaxed against eddies reaches a statistically</span>
+<span class="sd">    steady state, the forced-dissipative setting of Scott and Polvani (2007, 2008).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        relaxation_time: Time of the relaxation [hours]. None is no relaxation.</span>
+<span class="sd">        drag_time: Time of the drag [hours]. None is no drag.</span>
+<span class="sd">        relaxation_target: ``&quot;jet&quot;``, the balanced height of a zonal jet with the</span>
+<span class="sd">            profile of Galewsky et al. (2004), or ``&quot;era5_climatology&quot;`` (family</span>
+<span class="sd">            ``&quot;era5&quot;`` only), the 1990-2019 ERA5 climatology of the free surface at the</span>
+<span class="sd">            day of year and hour of the start date, held fixed. Both minus the</span>
+<span class="sd">            orography.</span>
+<span class="sd">        relaxation_jet_speed: Maximum speed of the target jet [m/s].</span>
+<span class="sd">        relaxation_jet_latitude: Latitude of the target jet [rad].</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">relaxation_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">drag_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">relaxation_target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;jet&quot;</span>
+    <span class="n">relaxation_jet_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">80.0</span>
+    <span class="n">relaxation_jet_latitude</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the target and the times.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">relaxation_target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">RELAXATION_TARGETS</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;relaxation_target must be one of </span><span class="si">{</span><span class="n">RELAXATION_TARGETS</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;relaxation_time&quot;</span><span class="p">,</span> <span class="s2">&quot;drag_time&quot;</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be positive or None&quot;</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="SkebsSettings">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsSettings">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SkebsSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Stochastic kinetic-energy backscatter pattern, Berner et al. (2009, &quot;B09&quot;).</span>
+
+<span class="sd">    A streamfunction pattern whose spherical-harmonic coefficients follow the AR(1)</span>
+<span class="sd">    process of B09 eq. (2), with the noise amplitude :math:`g_l = b\,l^p` on the forced</span>
+<span class="sd">    degrees and :math:`b` set by the energy rate (B09 eq. 8, see module ``forcing``).</span>
+<span class="sd">    The vorticity gains :math:`\nabla^2\psi&#39;` after each solver step.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        energy_rate: Kinetic energy per unit mass injected per unit time [m^2/s^3]: the</span>
+<span class="sd">            growth rate of the global mean of |u|^2 / 2 under a free random walk of the</span>
+<span class="sd">            increments. The backscatter settings add to it.</span>
+<span class="sd">        correlation_time: Decorrelation time of the pattern [hours]. Zero is white</span>
+<span class="sd">            noise.</span>
+<span class="sd">        spectral_slope: Exponent p of g_l = b l^p. The kinetic-energy spectrum of the</span>
+<span class="sd">            forcing follows l^(2p+3) (B09 eq. 10).</span>
+<span class="sd">        degree_min: Lowest forced degree.</span>
+<span class="sd">        degree_max: Highest forced degree. None is L - 1.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">energy_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">correlation_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">spectral_slope</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.27</span>
+    <span class="n">degree_min</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">degree_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the rate and the time.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">energy_rate</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">correlation_time</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;skebs energy_rate and correlation_time must be &gt;= 0&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="GlobalBackscatterSettings">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.GlobalBackscatterSettings">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GlobalBackscatterSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Backscatter of the global mean dissipation into the SKEBS energy rate (B09).</span>
+
+<span class="sd">    The rate of the SKEBS pattern gains ``fraction`` times the kinetic energy per unit</span>
+<span class="sd">    mass lost to the hyperdiffusion in each step, averaged over the sphere: one value</span>
+<span class="sd">    per simulation.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        fraction: Share of the diagnosed dissipation added to the energy rate.</span>
+<span class="sd">        include_drag: Whether the loss to the linear drag counts as dissipation.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">fraction</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">include_drag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the fraction.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fraction</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;backscatter fraction must be non-negative&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="LocalBackscatterSettings">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.LocalBackscatterSettings">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LocalBackscatterSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Backscatter of the local dissipation into the SKEBS energy rate, B09 eq. (13).</span>
+
+<span class="sd">    The rate becomes a field on the grid: ``fraction`` times the kinetic energy lost to</span>
+<span class="sd">    the hyperdiffusion in each step, smoothed to the degrees below 30 (B09 section 2b)</span>
+<span class="sd">    and clamped at zero. The pattern is multiplied on the grid by the square root of the</span>
+<span class="sd">    rate, which makes the forcing depend on the flow. The clamp raises the mean of the</span>
+<span class="sd">    local rate above the global one (8 to 10 per cent at L = 86).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        fraction: Share of the diagnosed dissipation added to the energy rate.</span>
+<span class="sd">        include_drag: Whether the loss to the linear drag counts as dissipation.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">fraction</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">include_drag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the fraction.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fraction</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;backscatter fraction must be non-negative&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="SpptSettings">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptSettings">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SpptSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Stochastically perturbed physics tendencies (SPPT).</span>
+
+<span class="sd">    The increment of the drag and the relaxation in each step is multiplied by</span>
+<span class="sd">    :math:`1 + r` (Buizza et al. 1999; Palmer et al. 2009), with :math:`r` a sum of</span>
+<span class="sd">    independent AR(1) Gaussian fields, one per scale, clipped to [-clip, clip] on the</span>
+<span class="sd">    grid (Leutbecher et al. 2017, section 2.1). The spectrum of each field follows ECMWF</span>
+<span class="sd">    Technical Memorandum 598 (appendix 8.1). SPPT needs the drag or the relaxation.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        amplitudes: Grid-point standard deviation of each field.</span>
+<span class="sd">        length_scales: Correlation length of each field [m].</span>
+<span class="sd">        correlation_times: Decorrelation time of each field [hours]; 0 is white noise.</span>
+<span class="sd">        clip: Bound of the summed pattern.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">amplitudes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">length_scales</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">correlation_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">clip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the lists as tuples of floats (configs pass lists) and check them.&quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;amplitudes&quot;</span><span class="p">,</span> <span class="s2">&quot;length_scales&quot;</span><span class="p">,</span> <span class="s2">&quot;correlation_times&quot;</span><span class="p">):</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)))</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;clip&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clip</span><span class="p">))</span>
+        <span class="n">n_fields</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">amplitudes</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n_fields</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length_scales</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">correlation_times</span><span class="p">)}</span> <span class="o">!=</span> <span class="p">{</span>
+            <span class="n">n_fields</span>
+        <span class="p">}:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">&quot;sppt amplitudes, length_scales and correlation_times must have the &quot;</span>
+                <span class="s2">&quot;same length, at least 1&quot;</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">amplitudes</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length_scales</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;sppt amplitudes and length scales must be positive&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">correlation_times</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;sppt correlation times must be &gt;= 0 and clip positive&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="PeriodicForcingSettings">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcingSettings">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PeriodicForcingSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Daily and yearly height forcing of The Well&#39;s PlanetSWE (Ohana et al. 2024).</span>
+
+<span class="sd">    :math:`F = h_{f0}\cos(\lambda - \lambda_c)\exp[-(\varphi - \varphi_c)^2/\sigma^2]`</span>
+<span class="sd">    with :math:`\lambda_c = 2\pi t/\text{day}` and</span>
+<span class="sd">    :math:`\varphi_c = \delta\sin(2\pi t/\text{year})`: a source on one half of the</span>
+<span class="sd">    sphere and a sink on the other. The defaults are those of</span>
+<span class="sd">    ``gen_SWE_from_ic_file.py`` in PolymathicAI/the_well at commit aac88c0.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        amplitude: Amplitude h_f0 of the height tendency [m/hour].</span>
+<span class="sd">        width: Width sigma of the latitude profile [rad].</span>
+<span class="sd">        declination: Maximum latitude of the centre [rad].</span>
+<span class="sd">        day: Period of the longitude of the centre [hours].</span>
+<span class="sd">        year: Period of the latitude of the centre [hours].</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">amplitude</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">3</span>
+    <span class="n">declination</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span>
+    <span class="n">day</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">24.0</span>
+    <span class="n">year</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1008.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the amplitude and the periods.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">amplitude</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;periodic amplitude must be non-negative&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">year</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;periodic width, day and year must be positive&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Era5Settings">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.Era5Settings">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Era5Settings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store and orography of the ``&quot;era5&quot;`` family (W92 case 7 from ERA5 at 500 hPa).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        store: WeatherBench2 zarr store of the ERA5 fields (Rasp et al. 2024).</span>
+<span class="sd">        level: Pressure level [hPa].</span>
+<span class="sd">        orography_exponent: Exponent p of the orography compression</span>
+<span class="sd">            sign(h_s)|h_s|^p of The Well&#39;s PlanetSWE (15/16 there); 1 is no compression.</span>
+<span class="sd">        orography_shift: Shift the compressed orography so that its minimum is 0, as</span>
+<span class="sd">            The Well.</span>
+<span class="sd">        climatology_store: WeatherBench2 climatology store, for the relaxation target</span>
+<span class="sd">            ``&quot;era5_climatology&quot;``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">ERA5_STORE</span>
+    <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">ERA5_LEVEL</span>
+    <span class="n">orography_exponent</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">orography_shift</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">climatology_store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">ERA5_CLIMATOLOGY_STORE</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Alan Turing Institute
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  Copyright &copy; 2026
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
