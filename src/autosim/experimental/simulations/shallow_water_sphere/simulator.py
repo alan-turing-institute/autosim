@@ -401,6 +401,9 @@ class SphericalShallowWater(SpatioTemporalSimulator):
         self.additional_input_names = ["forcing_h", "forcing_u_phi", "forcing_u_theta"]
         self.energy_budget_names = list(ENERGY_BUDGET_NAMES)
         self.forcing_state_names = ["forcing_state_u_phi", "forcing_state_u_theta"]
+        self.constant_field_names = ["f", "h_s"]
+        self.periodic_forcing_names = ["periodic_forcing"]
+        self.baseline_names = [f"baseline_{name}" for name in output_names]
 
         # Courant step, adjusted so that snapshots land exactly on dt_save
         wave_speed = math.sqrt(gravity * mean_depth)

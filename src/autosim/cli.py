@@ -15,7 +15,9 @@ from hydra.utils import get_original_cwd, instantiate
 from matplotlib import pyplot as plt
 from omegaconf import DictConfig, OmegaConf
 
+from autosim.experimental.simulations import SphericalShallowWater
 from autosim.parallel import validate_num_workers
+from autosim.parquet_export import save_trajectories_parquet
 from autosim.simulations.base import SpatioTemporalSimulator
 from autosim.simulations.synthetic import GaussianField
 from autosim.utils import plot_spatiotemporal_1d, plot_spatiotemporal_video
@@ -96,13 +98,18 @@ def generate_dataset_splits(
 
 
 def _check_pt_destinations(output_path: Path, overwrite: bool) -> None:
-    """Reject conflicting output formats before generation or metadata writes."""
+    """Reject conflicting output formats before generation or metadata writes.
+
+    The split files are ``data.pt``, or ``data.parquet`` for SphericalShallowWater.
+    """
     for split in ("train", "valid", "test"):
         if (output_path / split / "data.zarr").exists():
             msg = f"Refusing to mix tensor output with existing {split}/data.zarr."
             raise FileExistsError(msg)
     expected_files = [
-        output_path / split / "data.pt" for split in ("train", "valid", "test")
+        output_path / split / name
+        for split in ("train", "valid", "test")
+        for name in ("data.pt", "data.parquet")
     ]
     if not overwrite and any(path.exists() for path in expected_files):
         msg = (
@@ -706,7 +713,7 @@ def _generate_zarr_dataset(cfg: Any) -> None:
 
 
 @hydra.main(version_base=None, config_path="configs", config_name="generate_data")
-def _generate_main(cfg: Any) -> None:
+def _generate_main(cfg: Any) -> None:  # noqa: PLR0912, PLR0915
     """Generate simulation datasets from a Hydra-configured simulator."""
     data_format = cfg.dataset.get("format", "pt")
     if data_format == "zarr":
@@ -720,6 +727,7 @@ def _generate_main(cfg: Any) -> None:
         output_dir = Path(get_original_cwd()) / output_dir
     _check_pt_destinations(output_dir, bool(cfg.overwrite))
     channel_names_for_visualization: list[str] | None = None
+    sim: SpatioTemporalSimulator | None = None
     stratify_cfg = cfg.get("stratify")
     if stratify_cfg is not None and bool(stratify_cfg.get("enabled", False)):
         key = stratify_cfg.get("key")
@@ -779,7 +787,40 @@ def _generate_main(cfg: Any) -> None:
 
     save_resolved_config(cfg=cfg, output_dir=output_dir)
 
-    save_dataset_splits(splits=splits, output_dir=output_dir, overwrite=cfg.overwrite)
+    if isinstance(sim, SphericalShallowWater):
+        # One parquet file per split, one row per run, in the layout of autocast's
+        # Hugging Face datasets. The extra outputs that vary in time go to the
+        # auxiliary columns, in the order of the simulator's row layout.
+        for split_name, payload in splits.items():
+            split_dir = output_dir / split_name
+            split_dir.mkdir(parents=True, exist_ok=True)
+            save_trajectories_parquet(
+                payload=payload,
+                path=split_dir / "data.parquet",
+                field_names=list(sim.output_names),
+                constant_field_names=sim.constant_field_names,
+                constant_scalar_names=list(sim.param_names),
+                auxiliary_field_names={
+                    key: names
+                    for key, names in (
+                        ("additional_input_fields", sim.additional_input_names),
+                        ("forcing_state", sim.forcing_state_names),
+                        ("periodic_forcing", sim.periodic_forcing_names),
+                        ("baseline", sim.baseline_names),
+                    )
+                    if key in payload
+                },
+                auxiliary_scalar_names=(
+                    {"energy_budget": sim.energy_budget_names}
+                    if "energy_budget" in payload
+                    else {}
+                ),
+                source=output_dir.name,
+            )
+    else:
+        save_dataset_splits(
+            splits=splits, output_dir=output_dir, overwrite=cfg.overwrite
+        )
     shared_core_field_groups = _parse_shared_core_field_groups(cfg.get("normalization"))
     normalization_stats_payload = compute_normalization_stats(
         split_payload=splits["train"],
