@@ -797,9 +797,9 @@ def _generate_main(cfg: Any) -> None:  # noqa: PLR0912, PLR0915
             save_trajectories_parquet(
                 payload=payload,
                 path=split_dir / "data.parquet",
-                field_names=list(sim.output_names),
+                field_names=sim.output_names,
                 constant_field_names=sim.constant_field_names,
-                constant_scalar_names=list(sim.param_names),
+                constant_scalar_names=sim.param_names,
                 auxiliary_field_names={
                     key: names
                     for key, names in (
