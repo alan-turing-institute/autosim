@@ -1,0 +1,1456 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>autosim.experimental.simulations.shallow_water_sphere.simulator &#8212; AutoSim: simulation data generation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=7f8ff830"></script>
+    <script src="../../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/autosim/experimental/simulations/shallow_water_sphere/simulator';</script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/AS.png" class="logo__image only-light" alt="AutoSim: simulation data generation - Home"/>
+    <img src="../../../../../_static/AS.png" class="logo__image only-dark pst-js-only" alt="AutoSim: simulation data generation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../../index.html">
+                    Welcome to AutoSim
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../installation.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../tutorials/index.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorials/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorials/visualize.html">Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorials/stratified.html">Stratified sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorials/synthetic.html">Synthetic performance datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../reference/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../reference/core/index.html">Core Modules</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/cli.html">autosim.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/device.html">autosim.device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/era5.html">autosim.era5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/logging.html">autosim.logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/types.html">autosim.types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/utils.html">autosim.utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/core/validation.html">autosim.validation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../reference/simulations/index.html">Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/base.html">autosim.simulations.base</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/index.html">Spatiotemporal Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/advection_diffusion.html">autosim.simulations.spatiotemporal.advection_diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/advection_diffusion_multichannel.html">autosim.simulations.spatiotemporal.advection_diffusion_multichannel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/gray_scott.html">autosim.simulations.spatiotemporal.gray_scott</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/gross_pitaevskii.html">autosim.simulations.spatiotemporal.gross_pitaevskii</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/navier_stokes_conditioned.html">autosim.simulations.spatiotemporal.navier_stokes_conditioned</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../../reference/simulations/spatiotemporal/reaction_diffusion.html">autosim.simulations.spatiotemporal.reaction_diffusion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/double_pendulum.html">autosim.simulations.double_pendulum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/epidemic.html">autosim.simulations.epidemic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/flow_problem.html">autosim.simulations.flow_problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/projectile.html">autosim.simulations.projectile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/simulations/seir.html">autosim.simulations.seir</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../reference/experimental/index.html">Experimental Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/burgers_1d.html">autosim.experimental.simulations.burgers_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/compressible_fluid.html">autosim.experimental.simulations.compressible_fluid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/hydrodynamics_2d.html">autosim.experimental.simulations.hydrodynamics_2d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/kuramoto_sivashinsky_1d.html">autosim.experimental.simulations.kuramoto_sivashinsky_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/lattice_boltzmann.html">autosim.experimental.simulations.lattice_boltzmann</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/shallow_water.html">autosim.experimental.simulations.shallow_water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/shallow_water_1d.html">autosim.experimental.simulations.shallow_water_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../reference/experimental/shallow_water_sphere.html">autosim.experimental.simulations.shallow_water_sphere</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/alan-turing-institute/autosim" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/alan-turing-institute/autosim/issues/new?title=Issue%20on%20page%20%2F_modules/autosim/experimental/simulations/shallow_water_sphere/simulator.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for autosim.experimental.simulations.shallow_water_sphere.simulator</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;The spherical shallow water simulator (autosim interface).&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">overload</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">autosim.era5</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ERA5_STEP_HOURS</span><span class="p">,</span>
+    <span class="n">era5_time_index</span><span class="p">,</span>
+    <span class="n">load_era5_climatology</span><span class="p">,</span>
+    <span class="n">load_era5_fields</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">autosim.simulations.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpatioTemporalSimulator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">autosim.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorLike</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.dynamics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">SphereShallowWaterDynamics</span><span class="p">,</span>
+    <span class="n">coriolis_parameter</span><span class="p">,</span>
+    <span class="n">make_grid</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forcing</span><span class="w"> </span><span class="kn">import</span> <span class="n">SkebsForcing</span><span class="p">,</span> <span class="n">periodic_height_forcing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.initial_conditions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ERA5_RANGES</span><span class="p">,</span>
+    <span class="n">GALEWSKY_RANGES</span><span class="p">,</span>
+    <span class="n">MOUNTAIN_RANGES</span><span class="p">,</span>
+    <span class="n">balanced_geopotential</span><span class="p">,</span>
+    <span class="n">era5_initial_condition</span><span class="p">,</span>
+    <span class="n">era5_source_dynamics</span><span class="p">,</span>
+    <span class="n">galewsky_initial_condition</span><span class="p">,</span>
+    <span class="n">mountain_initial_condition</span><span class="p">,</span>
+    <span class="n">zonal_jet</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.integration</span><span class="w"> </span><span class="kn">import</span> <span class="n">ENERGY_BUDGET_NAMES</span><span class="p">,</span> <span class="n">integrate_trajectories</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.settings</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">SAMPLED_FIELDS</span><span class="p">,</span>
+    <span class="n">DampingSettings</span><span class="p">,</span>
+    <span class="n">Era5Settings</span><span class="p">,</span>
+    <span class="n">GlobalBackscatterSettings</span><span class="p">,</span>
+    <span class="n">LocalBackscatterSettings</span><span class="p">,</span>
+    <span class="n">PeriodicForcingSettings</span><span class="p">,</span>
+    <span class="n">SkebsSettings</span><span class="p">,</span>
+    <span class="n">SpptSettings</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">INITIAL_CONDITIONS</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;galewsky&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;mountain&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;era5&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Default sampling ranges of each family; their keys are the required parameters.</span>
+<span class="n">DEFAULT_PARAMETER_RANGES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;galewsky&quot;</span><span class="p">:</span> <span class="n">GALEWSKY_RANGES</span><span class="p">,</span>
+    <span class="s2">&quot;mountain&quot;</span><span class="p">:</span> <span class="n">MOUNTAIN_RANGES</span><span class="p">,</span>
+    <span class="s2">&quot;era5&quot;</span><span class="p">:</span> <span class="n">ERA5_RANGES</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># Settings fields that can also be keys of parameters_range, by their dotted name:</span>
+<span class="c1"># they are then sampled for each simulation and returned in constant_scalars.</span>
+<span class="n">SAMPLED_SCALARS</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">argument</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">for</span> <span class="n">argument</span><span class="p">,</span> <span class="n">fields</span> <span class="ow">in</span> <span class="n">SAMPLED_FIELDS</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span>
+<span class="p">)</span>
+
+<span class="c1"># Independent random streams of one simulation</span>
+<span class="n">INITIAL_NOISE_STREAM</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">SKEBS_STREAM</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">BASELINE_STREAM</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">SPPT_STREAM</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">BASELINE_SPPT_STREAM</span> <span class="o">=</span> <span class="mi">4</span>
+
+
+<div class="viewcode-block" id="sample_generators">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.sample_generators">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_generators</span><span class="p">(</span>
+    <span class="n">entropy</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">stream</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One random generator per simulation, seeded from (entropy, row, stream).</span>
+
+<span class="sd">    The seed of a simulation depends on its row in the batch of parameters and not on</span>
+<span class="sd">    ``batch_size``, so its random draws are the same however the rows are grouped.</span>
+<span class="sd">    Different streams of the same simulation are independent.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        entropy: Seed of the whole call.</span>
+<span class="sd">        rows: Row index of each simulation in the parameter tensor.</span>
+<span class="sd">        stream: Purpose of the generators (initial noise, forcing, ...).</span>
+<span class="sd">        device: Torch device of the generators.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        One generator per row.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">generators</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">seed_sequence</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">SeedSequence</span><span class="p">([</span><span class="n">entropy</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">stream</span><span class="p">])</span>
+        <span class="n">seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seed_sequence</span><span class="o">.</span><span class="n">generate_state</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">generator</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">generator</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">generators</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">generator</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">generators</span></div>
+
+
+
+<div class="viewcode-block" id="SphericalShallowWater">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SphericalShallowWater</span><span class="p">(</span><span class="n">SpatioTemporalSimulator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Shallow water on the rotating sphere (torch-harmonics).</span>
+
+<span class="sd">    Outputs ``[h, u_phi, u_theta]`` on the simulation grid, with data of shape</span>
+<span class="sd">    ``(n, time, *grid.shape, 3)``: ``(nlat, nlon)`` on regular grids and ``(npix,)``</span>
+<span class="sd">    on HEALPix. ``h`` is the height of the free surface above ``mean_depth``. The</span>
+<span class="sd">    payload names its grid in ``grid_type``, the torch-harmonics name of the grid</span>
+<span class="sd">    (for example ``&quot;legendre-gauss&quot;``).</span>
+<span class="sd">    Simulations run ``batch_size`` at a time in parallel on ``device``.</span>
+
+<span class="sd">    **Initial conditions.** ``initial_condition`` selects a family, each with its own</span>
+<span class="sd">    parameters in ``parameters_range`` (see the ``*_RANGES`` dictionaries of</span>
+<span class="sd">    ``initial_conditions`` and ``era5``):</span>
+
+<span class="sd">    - ``&quot;galewsky&quot;``: barotropically unstable jet with a height bump and a small</span>
+<span class="sd">      height noise (Galewsky et al. 2004). Parameters ``jet_speed``,</span>
+<span class="sd">      ``height_perturbation_m``, ``perturbation_lon``, ``perturbation_lat``.</span>
+<span class="sd">    - ``&quot;mountain&quot;``: zonal flow over an isolated Gaussian mountain (W92 case 5 with</span>
+<span class="sd">      the mountain of DCMIP-2008). Parameters ``flow_speed``, ``mountain_height``,</span>
+<span class="sd">      ``mountain_width``, ``mountain_lon``, ``mountain_lat``.</span>
+<span class="sd">    - ``&quot;era5&quot;``: the ERA5 state at 500 hPa over the Earth&#39;s orography, after a</span>
+<span class="sd">      balance step (W92 case 7), read from the WeatherBench2 store of ``era5``</span>
+<span class="sd">      (``Era5Settings``, which also sets the orography compression of The Well&#39;s</span>
+<span class="sd">      PlanetSWE). Parameter ``era5_time``, hours since 1959-01-01T00, rounded to the</span>
+<span class="sd">      6-hourly times of the store; the rounded value is returned in</span>
+<span class="sd">      ``constant_scalars``.</span>
+
+<span class="sd">    **Physical processes.** Each process is one argument, a dataclass of module</span>
+<span class="sd">    ``settings``; None leaves it out. The processes can be combined, and module</span>
+<span class="sd">    ``integration`` gives their order within a step.</span>
+
+<span class="sd">    - Relaxation and drag, ``damping`` (``DampingSettings``): Newtonian relaxation of</span>
+<span class="sd">      the height towards the balanced height of a zonal jet or towards the ERA5</span>
+<span class="sd">      climatology, and linear drag on the vorticity and the divergence. With both,</span>
+<span class="sd">      the flow reaches a statistically steady state with a jet and eddies, the</span>
+<span class="sd">      forced-dissipative setting of Scott and Polvani (2007, 2008).</span>
+<span class="sd">    - Stochastic kinetic-energy backscatter, ``skebs`` (``SkebsSettings``): a</span>
+<span class="sd">      streamfunction pattern whose spherical-harmonic coefficients follow an AR(1)</span>
+<span class="sd">      process, scaled to a kinetic-energy injection rate (Berner et al. 2009).</span>
+<span class="sd">    - Backscatter of the dissipation, ``global_backscatter``</span>
+<span class="sd">      (``GlobalBackscatterSettings``) and ``local_backscatter``</span>
+<span class="sd">      (``LocalBackscatterSettings``): a share of the kinetic energy removed by the</span>
+<span class="sd">      hyperdiffusion added to the SKEBS energy rate, as its global mean or as a</span>
+<span class="sd">      smoothed field on the grid (Berner et al. 2009, section 2b and eq. 13). Both</span>
+<span class="sd">      need ``skebs`` and can be combined.</span>
+<span class="sd">    - Stochastically perturbed physics tendencies, ``sppt`` (``SpptSettings``): the</span>
+<span class="sd">      increment of the drag and the relaxation multiplied by 1 + r, with r a random</span>
+<span class="sd">      pattern (Buizza et al. 1999; Palmer et al. 2009; Leutbecher et al. 2017). Needs</span>
+<span class="sd">      ``damping``.</span>
+<span class="sd">    - Periodic height forcing, ``periodic`` (``PeriodicForcingSettings``): the daily</span>
+<span class="sd">      and yearly height source and sink of The Well&#39;s PlanetSWE (Ohana et al. 2024).</span>
+
+<span class="sd">    **Sampled settings.** The fields listed in ``settings.SAMPLED_FIELDS`` (drag and</span>
+<span class="sd">    relaxation times, speed of the target jet, SKEBS rate, decorrelation time and</span>
+<span class="sd">    slope, backscatter fractions) can be sampled for each simulation: their dotted</span>
+<span class="sd">    name, ``&quot;&lt;argument&gt;.&lt;field&gt;&quot;`` such as ``&quot;skebs.energy_rate&quot;`` or</span>
+<span class="sd">    ``&quot;damping.drag_time&quot;``, is then a key of ``parameters_range``. Their argument</span>
+<span class="sd">    must be given, its value of that field is then not used, and the sampled values</span>
+<span class="sd">    are returned in ``constant_scalars``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        lmax: Spectral band limit L.</span>
+<span class="sd">        grid: &quot;legendre-gauss&quot;, &quot;equiangular&quot;, &quot;lobatto&quot; or &quot;healpix&quot;.</span>
+<span class="sd">        nlat: Rings, for regular grids.</span>
+<span class="sd">        nlon: Points per ring, for regular grids.</span>
+<span class="sd">        nside: Resolution, for &quot;healpix&quot;.</span>
+<span class="sd">        parameters_range: Bounds of the parameters of the family and of the sampled</span>
+<span class="sd">            settings; equal bounds fix a parameter. None takes the default ranges of</span>
+<span class="sd">            the family.</span>
+<span class="sd">        output_names: Channel names, default ``[&quot;h&quot;, &quot;u_phi&quot;, &quot;u_theta&quot;]``.</span>
+<span class="sd">        log_level: Logging verbosity.</span>
+<span class="sd">        T: Total simulated time [hours].</span>
+<span class="sd">        dt_save: Time between snapshots [hours].</span>
+<span class="sd">        skip_nt: Number of leading snapshots dropped (spin-up).</span>
+<span class="sd">        courant: Fraction of the gravity-wave stability limit used for the step.</span>
+<span class="sd">        radius: Planet radius [m].</span>
+<span class="sd">        omega: Rotation rate [1/s].</span>
+<span class="sd">        gravity: Gravitational acceleration [m/s^2].</span>
+<span class="sd">        mean_depth: Reference depth [m]: the global mean depth of the Galewsky jet,</span>
+<span class="sd">            h_0 of W92 cases 2 and 5, and the level from which the output ``h`` is</span>
+<span class="sd">            measured. It also gives the gravity-wave speed of the time step.</span>
+<span class="sd">        noise_amplitude: Root-mean-square of the seeding height noise of</span>
+<span class="sd">            ``&quot;galewsky&quot;`` [m]. Two simulations with the same parameters differ</span>
+<span class="sd">            only by this noise. The default of 10 m is the smallest of the tested</span>
+<span class="sd">            values that separates them by the end of the 183 h spin-up: at lmax = 86</span>
+<span class="sd">            the distance between their eddy winds (1 when decorrelated) is then 0.80</span>
+<span class="sd">            with 10 m, 0.37 with 1 m and 0.00 with 1 mm.</span>
+<span class="sd">        noise_lmax: The noise has degrees below this value.</span>
+<span class="sd">        batch_size: Simulations run in parallel on the device.</span>
+<span class="sd">        device: Torch device.</span>
+<span class="sd">        initial_condition: Family of the initial condition, see above.</span>
+<span class="sd">        rotation_axis: Longitude and latitude [rad] of the rotation pole, for the</span>
+<span class="sd">            Coriolis parameter. None is the geographic pole. ``&quot;era5&quot;`` uses the</span>
+<span class="sd">            geographic pole.</span>
+<span class="sd">        return_constant_fields: Return the Coriolis parameter f [1/s] and the</span>
+<span class="sd">            orography h_s [m] on the grid as ``constant_fields``, shape</span>
+<span class="sd">            ``(n, *grid.shape, 2)``. An emulator needs them as inputs: a rotated</span>
+<span class="sd">            problem has a rotated f.</span>
+<span class="sd">        sht_iterations: Jacobi iterations refining the analysis on grids without an</span>
+<span class="sd">            exact quadrature (HEALPix), see ``SphereShallowWaterDynamics``.</span>
+<span class="sd">        damping: Relaxation and drag, see above. None is neither.</span>
+<span class="sd">        skebs: SKEBS pattern, see above. None is no SKEBS.</span>
+<span class="sd">        global_backscatter: Global backscatter of the dissipation into the SKEBS</span>
+<span class="sd">            rate. None is none.</span>
+<span class="sd">        local_backscatter: Local backscatter of the dissipation into the SKEBS rate.</span>
+<span class="sd">            None is none.</span>
+<span class="sd">        sppt: SPPT, see above. None is no SPPT.</span>
+<span class="sd">        periodic: The Well&#39;s periodic height forcing. None is no such forcing.</span>
+<span class="sd">        era5: Store, level and orography of ``&quot;era5&quot;``. None takes the defaults of</span>
+<span class="sd">            ``Era5Settings`` with that family; other families reject it.</span>
+<span class="sd">        return_periodic_forcing: Return, as ``periodic_forcing``, The Well&#39;s height</span>
+<span class="sd">            forcing F [m/hour] at the time of each saved frame, shape</span>
+<span class="sd">            ``(n, time, *grid.shape, 1)``: a known input of the emulator.</span>
+<span class="sd">        return_additional_input_fields: Return, as ``additional_input_fields``, the</span>
+<span class="sd">            increments of h, u_phi and u_theta added by all the forcings between each</span>
+<span class="sd">            saved frame and the next (zero at the last frame).</span>
+<span class="sd">        return_energy_budget: Return, as ``energy_budget``, the energy at each saved</span>
+<span class="sd">            frame and the energy change of each process until the next frame, with</span>
+<span class="sd">            the columns ``energy_budget_names``.</span>
+<span class="sd">        return_forcing_state: Return, as ``forcing_state``, the wind tendency of the</span>
+<span class="sd">            SKEBS pattern at each saved frame, for a unit energy rate. The pattern has</span>
+<span class="sd">            memory that the saved fields do not show.</span>
+<span class="sd">        output_lmax: Band limit of the saved fields, below ``lmax``: the state is</span>
+<span class="sd">            truncated to it before it is saved (coarse-graining). None saves the</span>
+<span class="sd">            full state on the simulation grid.</span>
+<span class="sd">        output_nlat: Rings of the grid of the saved fields, with ``output_lmax``.</span>
+<span class="sd">        output_nlon: Points per ring of that grid.</span>
+<span class="sd">        output_nside: Resolution of that grid, for &quot;healpix&quot;.</span>
+<span class="sd">        return_baseline: With ``output_lmax``, also run the solver at the band limit</span>
+<span class="sd">            ``output_lmax`` from the truncated first saved frame, and return it as</span>
+<span class="sd">            ``baseline``: the forecast of the low-resolution physics, which an</span>
+<span class="sd">            emulator at that resolution has to beat.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>  <span class="c1"># noqa: PLR0912, PLR0915</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">lmax</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
+        <span class="n">grid</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;legendre-gauss&quot;</span><span class="p">,</span>
+        <span class="n">nlat</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">384</span><span class="p">,</span>
+        <span class="n">nlon</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">768</span><span class="p">,</span>
+        <span class="n">nside</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters_range</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">output_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">log_level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;progress_bar&quot;</span><span class="p">,</span>
+        <span class="n">T</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">360.0</span><span class="p">,</span>
+        <span class="n">dt_save</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span>
+        <span class="n">skip_nt</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">61</span><span class="p">,</span>
+        <span class="n">courant</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span>
+        <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">6.37122e6</span><span class="p">,</span>
+        <span class="n">omega</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">7.292e-5</span><span class="p">,</span>
+        <span class="n">gravity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">9.80616</span><span class="p">,</span>
+        <span class="n">mean_depth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0e4</span><span class="p">,</span>
+        <span class="n">noise_amplitude</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+        <span class="n">noise_lmax</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">120</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+        <span class="n">device</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cuda&quot;</span><span class="p">,</span>
+        <span class="n">initial_condition</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;galewsky&quot;</span><span class="p">,</span>
+        <span class="n">rotation_axis</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">return_constant_fields</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">sht_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">damping</span><span class="p">:</span> <span class="n">DampingSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">skebs</span><span class="p">:</span> <span class="n">SkebsSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">global_backscatter</span><span class="p">:</span> <span class="n">GlobalBackscatterSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">local_backscatter</span><span class="p">:</span> <span class="n">LocalBackscatterSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">sppt</span><span class="p">:</span> <span class="n">SpptSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">periodic</span><span class="p">:</span> <span class="n">PeriodicForcingSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">era5</span><span class="p">:</span> <span class="n">Era5Settings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">return_periodic_forcing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">return_additional_input_fields</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">return_energy_budget</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">return_forcing_state</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">output_lmax</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">output_nlat</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">output_nlon</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">output_nside</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">return_baseline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the configuration and build the spectral operators once.&quot;&quot;&quot;</span>
+        <span class="n">sphere_grid</span> <span class="o">=</span> <span class="n">make_grid</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">nlat</span><span class="p">,</span> <span class="n">nlon</span><span class="p">,</span> <span class="n">nside</span><span class="p">)</span>  <span class="c1"># needs torch-harmonics</span>
+        <span class="k">if</span> <span class="n">initial_condition</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">INITIAL_CONDITIONS</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;initial_condition must be one of </span><span class="si">{</span><span class="n">INITIAL_CONDITIONS</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">global_backscatter</span> <span class="ow">or</span> <span class="n">local_backscatter</span><span class="p">)</span> <span class="ow">and</span> <span class="n">skebs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;global_backscatter and local_backscatter require skebs&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_forcing_state</span> <span class="ow">and</span> <span class="n">skebs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;return_forcing_state requires skebs&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_periodic_forcing</span> <span class="ow">and</span> <span class="n">periodic</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;return_periodic_forcing requires periodic&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">era5</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">initial_condition</span> <span class="o">!=</span> <span class="s2">&quot;era5&quot;</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;era5 settings require initial_condition=&#39;era5&#39;&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">initial_condition</span> <span class="o">==</span> <span class="s2">&quot;era5&quot;</span> <span class="ow">and</span> <span class="n">era5</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">era5</span> <span class="o">=</span> <span class="n">Era5Settings</span><span class="p">()</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">damping</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">damping</span><span class="o">.</span><span class="n">relaxation_target</span> <span class="o">==</span> <span class="s2">&quot;era5_climatology&quot;</span>
+            <span class="ow">and</span> <span class="n">initial_condition</span> <span class="o">!=</span> <span class="s2">&quot;era5&quot;</span>
+        <span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;relaxation_target=&#39;era5_climatology&#39; needs initial_condition=&#39;era5&#39;&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">output_lmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">output_lmax</span> <span class="o">&gt;</span> <span class="n">lmax</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;output_lmax must not exceed lmax&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_baseline</span> <span class="ow">and</span> <span class="n">output_lmax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;return_baseline requires output_lmax&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">skebs_degree_max</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">skebs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">skebs_degree_max</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">lmax</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">skebs</span><span class="o">.</span><span class="n">degree_max</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">skebs</span><span class="o">.</span><span class="n">degree_max</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">skebs</span><span class="o">.</span><span class="n">degree_min</span> <span class="o">&lt;=</span> <span class="n">skebs_degree_max</span> <span class="o">&lt;=</span> <span class="n">lmax</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;skebs degrees must satisfy 1 &lt;= min &lt;= max &lt;= lmax - 1&quot;</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">initial_condition</span> <span class="o">==</span> <span class="s2">&quot;era5&quot;</span> <span class="ow">and</span> <span class="n">rotation_axis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;initial_condition=&#39;</span><span class="si">{</span><span class="n">initial_condition</span><span class="si">}</span><span class="s2">&#39; sets its own rotation axis&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+        <span class="c1"># Parameters of the family, then the sampled settings fields</span>
+        <span class="k">if</span> <span class="n">parameters_range</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parameters_range</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">DEFAULT_PARAMETER_RANGES</span><span class="p">[</span><span class="n">initial_condition</span><span class="p">])</span>
+        <span class="n">required_parameters</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">DEFAULT_PARAMETER_RANGES</span><span class="p">[</span><span class="n">initial_condition</span><span class="p">])</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">required_parameters</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">parameters_range</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;parameters_range must contain </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2"> for &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;initial_condition=&#39;</span><span class="si">{</span><span class="n">initial_condition</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">name</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">parameters_range</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">required_parameters</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SAMPLED_SCALARS</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;parameters_range has unknown keys </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2"> for &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;initial_condition=&#39;</span><span class="si">{</span><span class="n">initial_condition</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">settings_arguments</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;damping&quot;</span><span class="p">:</span> <span class="n">damping</span><span class="p">,</span>
+            <span class="s2">&quot;skebs&quot;</span><span class="p">:</span> <span class="n">skebs</span><span class="p">,</span>
+            <span class="s2">&quot;global_backscatter&quot;</span><span class="p">:</span> <span class="n">global_backscatter</span><span class="p">,</span>
+            <span class="s2">&quot;local_backscatter&quot;</span><span class="p">:</span> <span class="n">local_backscatter</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">parameters_range</span><span class="p">:</span>
+            <span class="n">argument</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">SAMPLED_SCALARS</span> <span class="ow">and</span> <span class="n">settings_arguments</span><span class="p">[</span><span class="n">argument</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;parameters_range samples </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">, which requires </span><span class="si">{</span><span class="n">argument</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sppt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">has_physics</span> <span class="o">=</span> <span class="n">damping</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="n">damping</span><span class="o">.</span><span class="n">relaxation_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">or</span> <span class="n">damping</span><span class="o">.</span><span class="n">drag_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">or</span> <span class="s2">&quot;damping.relaxation_time&quot;</span> <span class="ow">in</span> <span class="n">parameters_range</span>
+                <span class="ow">or</span> <span class="s2">&quot;damping.drag_time&quot;</span> <span class="ow">in</span> <span class="n">parameters_range</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">has_physics</span><span class="p">:</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;sppt requires damping with a relaxation_time or a drag_time&quot;</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">output_names</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">output_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;h&quot;</span><span class="p">,</span> <span class="s2">&quot;u_phi&quot;</span><span class="p">,</span> <span class="s2">&quot;u_theta&quot;</span><span class="p">]</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parameters_range</span><span class="p">,</span> <span class="n">output_names</span><span class="p">,</span> <span class="n">log_level</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">grid</span> <span class="o">=</span> <span class="n">sphere_grid</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lmax</span> <span class="o">=</span> <span class="n">lmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">T</span> <span class="o">=</span> <span class="n">T</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt_save</span> <span class="o">=</span> <span class="n">dt_save</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skip_nt</span> <span class="o">=</span> <span class="n">skip_nt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">courant</span> <span class="o">=</span> <span class="n">courant</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">noise_amplitude</span> <span class="o">=</span> <span class="n">noise_amplitude</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">noise_lmax</span> <span class="o">=</span> <span class="n">noise_lmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">batch_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">device</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial_condition</span> <span class="o">=</span> <span class="n">initial_condition</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rotation_axis</span> <span class="o">=</span> <span class="n">rotation_axis</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">return_constant_fields</span> <span class="o">=</span> <span class="n">return_constant_fields</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">damping</span> <span class="o">=</span> <span class="n">damping</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skebs</span> <span class="o">=</span> <span class="n">skebs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skebs_degree_max</span> <span class="o">=</span> <span class="n">skebs_degree_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_backscatter</span> <span class="o">=</span> <span class="n">global_backscatter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">local_backscatter</span> <span class="o">=</span> <span class="n">local_backscatter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sppt</span> <span class="o">=</span> <span class="n">sppt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">periodic</span> <span class="o">=</span> <span class="n">periodic</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">era5</span> <span class="o">=</span> <span class="n">era5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">return_periodic_forcing</span> <span class="o">=</span> <span class="n">return_periodic_forcing</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">return_additional_input_fields</span> <span class="o">=</span> <span class="n">return_additional_input_fields</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">return_energy_budget</span> <span class="o">=</span> <span class="n">return_energy_budget</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">return_forcing_state</span> <span class="o">=</span> <span class="n">return_forcing_state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">era5_source</span><span class="p">:</span> <span class="n">SphereShallowWaterDynamics</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># built on use</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">return_baseline</span> <span class="o">=</span> <span class="n">return_baseline</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">additional_input_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;forcing_h&quot;</span><span class="p">,</span> <span class="s2">&quot;forcing_u_phi&quot;</span><span class="p">,</span> <span class="s2">&quot;forcing_u_theta&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">energy_budget_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ENERGY_BUDGET_NAMES</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">forcing_state_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;forcing_state_u_phi&quot;</span><span class="p">,</span> <span class="s2">&quot;forcing_state_u_theta&quot;</span><span class="p">]</span>
+
+        <span class="c1"># Courant step, adjusted so that snapshots land exactly on dt_save</span>
+        <span class="n">wave_speed</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">gravity</span> <span class="o">*</span> <span class="n">mean_depth</span><span class="p">)</span>
+        <span class="n">max_wind</span> <span class="o">=</span> <span class="mf">80.0</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">courant</span> <span class="o">*</span> <span class="p">(</span><span class="n">radius</span> <span class="o">/</span> <span class="n">lmax</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">wave_speed</span> <span class="o">+</span> <span class="n">max_wind</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">steps_per_save</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">dt_save</span> <span class="o">*</span> <span class="mi">3600</span> <span class="o">/</span> <span class="n">dt</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">=</span> <span class="n">dt_save</span> <span class="o">*</span> <span class="mi">3600</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">steps_per_save</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">T</span> <span class="o">/</span> <span class="n">dt_save</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">skip_nt</span>  <span class="c1"># saved snapshots</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;skip_nt=</span><span class="si">{</span><span class="n">skip_nt</span><span class="si">}</span><span class="s2"> leaves no snapshot for T=</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2"> and dt_save=</span><span class="si">{</span><span class="n">dt_save</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span> <span class="o">=</span> <span class="n">SphereShallowWaterDynamics</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">lmax</span><span class="p">,</span>
+            <span class="n">radius</span><span class="p">,</span>
+            <span class="n">omega</span><span class="p">,</span>
+            <span class="n">gravity</span><span class="p">,</span>
+            <span class="n">mean_depth</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span>
+            <span class="n">device</span><span class="p">,</span>
+            <span class="n">sht_iterations</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Grid of the saved fields. With output_lmax the state is truncated to this</span>
+        <span class="c1"># band limit before it is saved, and the solver of the baseline runs on it,</span>
+        <span class="c1"># with its own Courant step.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_grid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_steps_per_save</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">steps_per_save</span>
+        <span class="k">if</span> <span class="n">output_lmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">output_grid</span> <span class="o">=</span> <span class="n">make_grid</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">output_nlat</span><span class="p">,</span> <span class="n">output_nlon</span><span class="p">,</span> <span class="n">output_nside</span><span class="p">)</span>
+            <span class="n">output_dt</span> <span class="o">=</span> <span class="n">courant</span> <span class="o">*</span> <span class="p">(</span><span class="n">radius</span> <span class="o">/</span> <span class="n">output_lmax</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">wave_speed</span> <span class="o">+</span> <span class="n">max_wind</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">output_steps_per_save</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">dt_save</span> <span class="o">*</span> <span class="mi">3600</span> <span class="o">/</span> <span class="n">output_dt</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span> <span class="o">=</span> <span class="n">SphereShallowWaterDynamics</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">output_grid</span><span class="p">,</span>
+                <span class="n">output_lmax</span><span class="p">,</span>
+                <span class="n">radius</span><span class="p">,</span>
+                <span class="n">omega</span><span class="p">,</span>
+                <span class="n">gravity</span><span class="p">,</span>
+                <span class="n">mean_depth</span><span class="p">,</span>
+                <span class="n">dt_save</span> <span class="o">*</span> <span class="mi">3600</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_steps_per_save</span><span class="p">,</span>
+                <span class="n">device</span><span class="p">,</span>
+                <span class="n">sht_iterations</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Content of one flat output row: (key, shape of one simulation). The extra</span>
+        <span class="c1"># outputs travel in the row so that the retries of the base class keep them</span>
+        <span class="c1"># aligned with the data.</span>
+        <span class="n">output_shape</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_grid</span><span class="o">.</span><span class="n">shape</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">,</span> <span class="o">*</span><span class="n">output_shape</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_names</span><span class="p">)))</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">return_constant_fields</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">&quot;constant_fields&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="n">output_shape</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="n">return_additional_input_fields</span><span class="p">:</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">,</span> <span class="o">*</span><span class="n">output_shape</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">&quot;additional_input_fields&quot;</span><span class="p">,</span> <span class="n">shape</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">return_energy_budget</span><span class="p">:</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">energy_budget_names</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">&quot;energy_budget&quot;</span><span class="p">,</span> <span class="n">shape</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">return_forcing_state</span><span class="p">:</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">,</span> <span class="o">*</span><span class="n">output_shape</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">&quot;forcing_state&quot;</span><span class="p">,</span> <span class="n">shape</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">return_periodic_forcing</span><span class="p">:</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">,</span> <span class="o">*</span><span class="n">output_shape</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">&quot;periodic_forcing&quot;</span><span class="p">,</span> <span class="n">shape</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">return_baseline</span><span class="p">:</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">,</span> <span class="o">*</span><span class="n">output_shape</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">&quot;baseline&quot;</span><span class="p">,</span> <span class="n">shape</span><span class="p">))</span>
+
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sampled_or_fixed</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">TensorLike</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TensorLike</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sampled_or_fixed</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">TensorLike</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+
+<div class="viewcode-block" id="SphericalShallowWater.sampled_or_fixed">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.sampled_or_fixed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sampled_or_fixed</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">TensorLike</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Value of one settings field for each simulation of a batch.</span>
+
+<span class="sd">        The base class turns every key of ``parameters_range`` into a column of the</span>
+<span class="sd">        parameter rows, and ``sample_inputs`` draws those rows, so the autosim command</span>
+<span class="sd">        line samples these fields like the parameters of the family. A field of</span>
+<span class="sd">        ``settings.SAMPLED_FIELDS`` is such a column when its dotted name (for example</span>
+<span class="sd">        ``&quot;skebs.energy_rate&quot;``) is a key of ``parameters_range``. This method returns</span>
+<span class="sd">        that column, and otherwise the value of the settings dataclass for every</span>
+<span class="sd">        simulation, so the code that builds a batch reads one value per simulation in</span>
+<span class="sd">        both cases. ``skebs_forcing`` and ``damping_settings`` call it for every sampled</span>
+<span class="sd">        field; the planar ``ShallowWater2D`` makes the same choice inline for its</span>
+<span class="sd">        scalars.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            rows: Parameter rows (B, n_parameters).</span>
+<span class="sd">            name: Dotted name of the field, ``&quot;&lt;argument&gt;.&lt;field&gt;&quot;``.</span>
+<span class="sd">            value: Value of the field in its settings dataclass; None (no drag, no</span>
+<span class="sd">                relaxation) stays None when the field is not sampled.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Values (B,), float64, or None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">param_names</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="n">name</span><span class="p">)]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">rows</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],),</span> <span class="n">value</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SphericalShallowWater.skebs_forcing">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.skebs_forcing">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">skebs_forcing</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">rows</span><span class="p">:</span> <span class="n">TensorLike</span><span class="p">,</span>
+        <span class="n">dynamics</span><span class="p">:</span> <span class="n">SphereShallowWaterDynamics</span><span class="p">,</span>
+        <span class="n">generators</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">],</span>
+        <span class="n">degree_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SkebsForcing</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;SKEBS forcing of one batch, with the values of its simulations in SI units.</span>
+
+<span class="sd">        The sampled fields of ``skebs`` and of the backscatter settings take one value</span>
+<span class="sd">        per simulation, and the decorrelation time is converted from hours to seconds.</span>
+<span class="sd">        The forcing draws its initial pattern from ``generators``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            rows: Parameter rows (B, n_parameters).</span>
+<span class="sd">            dynamics: Operators of the solver that the forcing acts on.</span>
+<span class="sd">            generators: One random generator per simulation.</span>
+<span class="sd">            degree_max: Highest forced degree; None is that of ``skebs``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The forcing, or None without SKEBS.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">skebs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">skebs_degree_max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># set with skebs in __init__</span>
+        <span class="n">correlation_hours</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampled_or_fixed</span><span class="p">(</span>
+            <span class="n">rows</span><span class="p">,</span> <span class="s2">&quot;skebs.correlation_time&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">skebs</span><span class="o">.</span><span class="n">correlation_time</span>
+        <span class="p">)</span>
+        <span class="n">global_fraction</span> <span class="o">=</span> <span class="n">local_fraction</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_backscatter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">global_fraction</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampled_or_fixed</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="s2">&quot;global_backscatter.fraction&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_backscatter</span><span class="o">.</span><span class="n">fraction</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_backscatter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">local_fraction</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampled_or_fixed</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="s2">&quot;local_backscatter.fraction&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_backscatter</span><span class="o">.</span><span class="n">fraction</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">SkebsForcing</span><span class="p">(</span>
+            <span class="n">dynamics</span><span class="p">,</span>
+            <span class="n">generators</span><span class="p">,</span>
+            <span class="n">energy_rate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sampled_or_fixed</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="s2">&quot;skebs.energy_rate&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">skebs</span><span class="o">.</span><span class="n">energy_rate</span>
+            <span class="p">),</span>
+            <span class="n">correlation_time</span><span class="o">=</span><span class="mi">3600</span> <span class="o">*</span> <span class="n">correlation_hours</span><span class="p">,</span>
+            <span class="n">spectral_slope</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sampled_or_fixed</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="s2">&quot;skebs.spectral_slope&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">skebs</span><span class="o">.</span><span class="n">spectral_slope</span>
+            <span class="p">),</span>
+            <span class="n">degree_min</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">skebs</span><span class="o">.</span><span class="n">degree_min</span><span class="p">,</span>
+            <span class="n">degree_max</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">skebs_degree_max</span> <span class="k">if</span> <span class="n">degree_max</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">degree_max</span><span class="p">,</span>
+            <span class="n">global_fraction</span><span class="o">=</span><span class="n">global_fraction</span><span class="p">,</span>
+            <span class="n">global_include_drag</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">global_backscatter</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_backscatter</span><span class="o">.</span><span class="n">include_drag</span>
+            <span class="p">),</span>
+            <span class="n">local_fraction</span><span class="o">=</span><span class="n">local_fraction</span><span class="p">,</span>
+            <span class="n">local_include_drag</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">local_backscatter</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_backscatter</span><span class="o">.</span><span class="n">include_drag</span>
+            <span class="p">),</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SphericalShallowWater.damping_settings">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.damping_settings">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">damping_settings</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">rows</span><span class="p">:</span> <span class="n">TensorLike</span><span class="p">,</span>
+        <span class="n">coriolis</span><span class="p">:</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">surface_geopotential</span><span class="p">:</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Drag time, relaxation time and equilibrium geopotential of one batch.</span>
+
+<span class="sd">        With ``relaxation_target=&quot;jet&quot;`` the equilibrium free surface is the balanced</span>
+<span class="sd">        geopotential of a zonal jet of speed ``relaxation_jet_speed`` at</span>
+<span class="sd">        ``relaxation_jet_latitude``. With ``&quot;era5_climatology&quot;`` it is the climatology</span>
+<span class="sd">        of the ERA5 climatology store at the start time of each simulation, analysed</span>
+<span class="sd">        as the ERA5 fields. Both are returned minus the surface geopotential, as the</span>
+<span class="sd">        geopotential of the fluid depth.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            rows: Parameter rows (B, n_parameters).</span>
+<span class="sd">            coriolis: Coriolis parameter (B, *grid.shape); None is the polar one.</span>
+<span class="sd">            surface_geopotential: Coefficients of g h_s, (B, L, L); None is a flat</span>
+<span class="sd">                bottom.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The drag time [s] (B,), the relaxation time [s] (B,) and the coefficients</span>
+<span class="sd">            of the equilibrium geopotential (B, L, L). Each is None when its process</span>
+<span class="sd">            is absent.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">damping</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="n">drag_hours</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampled_or_fixed</span><span class="p">(</span>
+            <span class="n">rows</span><span class="p">,</span> <span class="s2">&quot;damping.drag_time&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="o">.</span><span class="n">drag_time</span>
+        <span class="p">)</span>
+        <span class="n">drag_time</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">drag_hours</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">3600</span> <span class="o">*</span> <span class="n">drag_hours</span>
+        <span class="n">relaxation_hours</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampled_or_fixed</span><span class="p">(</span>
+            <span class="n">rows</span><span class="p">,</span> <span class="s2">&quot;damping.relaxation_time&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="o">.</span><span class="n">relaxation_time</span>
+        <span class="p">)</span>
+        <span class="n">relaxation_time</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">relaxation_hours</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">3600</span> <span class="o">*</span> <span class="n">relaxation_hours</span>
+
+        <span class="n">equilibrium_geopotential</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">relaxation_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="o">.</span><span class="n">relaxation_target</span> <span class="o">==</span> <span class="s2">&quot;era5_climatology&quot;</span>
+        <span class="p">):</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># __init__ requires the era5 family</span>
+            <span class="n">hours</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;era5_time&quot;</span><span class="p">)]</span>
+            <span class="n">climatology</span> <span class="o">=</span> <span class="n">load_era5_climatology</span><span class="p">(</span>
+                <span class="n">hours</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5</span><span class="o">.</span><span class="n">climatology_store</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5</span><span class="o">.</span><span class="n">level</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5_source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;the climatology target needs the ERA5 grid of the initial state&quot;</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+            <span class="n">free_surface</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5_source</span><span class="o">.</span><span class="n">sht</span><span class="p">(</span>
+                <span class="n">climatology</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">equilibrium_geopotential</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tril</span><span class="p">(</span><span class="n">free_surface</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">surface_geopotential</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">equilibrium_geopotential</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">equilibrium_geopotential</span> <span class="o">-</span> <span class="n">surface_geopotential</span>
+                <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">relaxation_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">jet_speed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampled_or_fixed</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="s2">&quot;damping.relaxation_jet_speed&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="o">.</span><span class="n">relaxation_jet_speed</span>
+            <span class="p">)</span>
+            <span class="n">jet_latitude</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">full</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],),</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="o">.</span><span class="n">relaxation_jet_latitude</span><span class="p">,</span>
+                <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">vorticity</span><span class="p">,</span> <span class="n">divergence</span> <span class="o">=</span> <span class="n">zonal_jet</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span> <span class="n">jet_speed</span><span class="p">,</span> <span class="n">jet_latitude</span><span class="p">)</span>
+            <span class="c1"># Balanced free surface of the jet; the state holds the fluid depth</span>
+            <span class="n">equilibrium_geopotential</span> <span class="o">=</span> <span class="n">balanced_geopotential</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span> <span class="n">vorticity</span><span class="p">,</span> <span class="n">divergence</span><span class="p">,</span> <span class="n">coriolis</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">surface_geopotential</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">equilibrium_geopotential</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">equilibrium_geopotential</span> <span class="o">-</span> <span class="n">surface_geopotential</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="n">drag_time</span><span class="p">,</span> <span class="n">relaxation_time</span><span class="p">,</span> <span class="n">equilibrium_geopotential</span></div>
+
+
+<div class="viewcode-block" id="SphericalShallowWater.era5_problem">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.era5_problem">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">era5_problem</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">TensorLike</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">TensorLike</span><span class="p">,</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">TensorLike</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initial state and orography of ``&quot;era5&quot;`` for one batch.</span>
+
+<span class="sd">        The fields of the sampled times are read from the store of ``era5``. The</span>
+<span class="sd">        transforms on their grid are built at the first call and kept.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            rows: Parameter rows (B, n_parameters); ``era5_time`` is already rounded.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The spectral state (B, 3, L, L), None (the polar Coriolis parameter) and</span>
+<span class="sd">            the coefficients of the surface geopotential (B, L, L).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># set by __init__ for the era5 family</span>
+        <span class="n">hours</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;era5_time&quot;</span><span class="p">)]</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="n">load_era5_fields</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5</span><span class="o">.</span><span class="n">store</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5_source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">era5_source</span> <span class="o">=</span> <span class="n">era5_source_dynamics</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span> <span class="n">fields</span><span class="p">)</span>
+        <span class="n">state</span><span class="p">,</span> <span class="n">surface_geopotential</span> <span class="o">=</span> <span class="n">era5_initial_condition</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">era5_source</span><span class="p">,</span>
+            <span class="n">fields</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">era5</span><span class="o">.</span><span class="n">orography_exponent</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">era5</span><span class="o">.</span><span class="n">orography_shift</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">surface_geopotential</span></div>
+
+
+<div class="viewcode-block" id="SphericalShallowWater.initial_problem">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.initial_problem">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initial_problem</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">TensorLike</span><span class="p">,</span> <span class="n">noise_generators</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">TensorLike</span><span class="p">,</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build the initial state and the fixed fields of one batch.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            rows: Parameter rows (B, n_parameters), columns ordered as ``param_names``.</span>
+<span class="sd">            noise_generators: One generator per simulation, for the initial noise.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The spectral state (B, 3, L, L), the Coriolis parameter (B, *grid.shape)</span>
+<span class="sd">            or None for the polar one, and the coefficients of the surface</span>
+<span class="sd">            geopotential g h_s (B, L, L) or None for a flat bottom.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">batch</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">coriolis</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">surface_geopotential</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rotation_axis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">axis_lon</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">batch</span><span class="p">,),</span> <span class="bp">self</span><span class="o">.</span><span class="n">rotation_axis</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="n">axis_lat</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">batch</span><span class="p">,),</span> <span class="bp">self</span><span class="o">.</span><span class="n">rotation_axis</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="n">coriolis</span> <span class="o">=</span> <span class="n">coriolis_parameter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span> <span class="n">axis_lon</span><span class="p">,</span> <span class="n">axis_lat</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">initial_condition</span> <span class="o">==</span> <span class="s2">&quot;galewsky&quot;</span><span class="p">:</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="n">galewsky_initial_condition</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span>
+                <span class="n">jet_speed</span><span class="o">=</span><span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;jet_speed&quot;</span><span class="p">)],</span>
+                <span class="n">height_perturbation</span><span class="o">=</span><span class="n">rows</span><span class="p">[</span>
+                    <span class="p">:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;height_perturbation_m&quot;</span><span class="p">)</span>
+                <span class="p">],</span>
+                <span class="n">perturbation_lon</span><span class="o">=</span><span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;perturbation_lon&quot;</span><span class="p">)],</span>
+                <span class="n">perturbation_lat</span><span class="o">=</span><span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;perturbation_lat&quot;</span><span class="p">)],</span>
+                <span class="n">noise_amplitude</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">noise_amplitude</span><span class="p">,</span>
+                <span class="n">noise_lmax</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">noise_lmax</span><span class="p">,</span>
+                <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+                <span class="n">generators</span><span class="o">=</span><span class="n">noise_generators</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">initial_condition</span> <span class="o">==</span> <span class="s2">&quot;era5&quot;</span><span class="p">:</span>
+            <span class="n">state</span><span class="p">,</span> <span class="n">coriolis</span><span class="p">,</span> <span class="n">surface_geopotential</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">era5_problem</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># &quot;mountain&quot;</span>
+            <span class="n">state</span><span class="p">,</span> <span class="n">surface_geopotential</span> <span class="o">=</span> <span class="n">mountain_initial_condition</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span>
+                <span class="n">flow_speed</span><span class="o">=</span><span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;flow_speed&quot;</span><span class="p">)],</span>
+                <span class="n">mountain_lon</span><span class="o">=</span><span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;mountain_lon&quot;</span><span class="p">)],</span>
+                <span class="n">mountain_lat</span><span class="o">=</span><span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;mountain_lat&quot;</span><span class="p">)],</span>
+                <span class="n">mountain_height</span><span class="o">=</span><span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;mountain_height&quot;</span><span class="p">)],</span>
+                <span class="n">mountain_width</span><span class="o">=</span><span class="n">rows</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;mountain_width&quot;</span><span class="p">)],</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">,</span> <span class="n">coriolis</span><span class="p">,</span> <span class="n">surface_geopotential</span></div>
+
+
+<div class="viewcode-block" id="SphericalShallowWater.constant_fields_on_grid">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.constant_fields_on_grid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">constant_fields_on_grid</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">batch</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">coriolis</span><span class="p">:</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">surface_geopotential</span><span class="p">:</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TensorLike</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Coriolis parameter and orography on the grid of the saved fields.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            batch: Number of simulations B.</span>
+<span class="sd">            coriolis: Coriolis parameter (B, *grid.shape); None is the polar one.</span>
+<span class="sd">            surface_geopotential: Coefficients of g h_s, (B, L, L); None is a flat</span>
+<span class="sd">                bottom.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            f and h_s, shape (B, *output_grid.shape, 2).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">output_lmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span><span class="o">.</span><span class="n">lmax</span>
+        <span class="k">if</span> <span class="n">coriolis</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">coriolis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="o">.</span><span class="n">coriolis</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">:</span>
+            <span class="n">coefficients</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="o">.</span><span class="n">sht</span><span class="p">(</span><span class="n">coriolis</span><span class="p">)</span>
+            <span class="n">coriolis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span><span class="o">.</span><span class="n">isht</span><span class="p">(</span>
+                <span class="n">coefficients</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">output_lmax</span><span class="p">,</span> <span class="p">:</span><span class="n">output_lmax</span><span class="p">]</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">surface_geopotential</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">surface_height</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">coriolis</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">truncated</span> <span class="o">=</span> <span class="n">surface_geopotential</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">output_lmax</span><span class="p">,</span> <span class="p">:</span><span class="n">output_lmax</span><span class="p">]</span>
+            <span class="n">surface_height</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span><span class="o">.</span><span class="n">isht</span><span class="p">(</span><span class="n">truncated</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="o">.</span><span class="n">gravity</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">coriolis</span><span class="p">,</span> <span class="n">surface_height</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SphericalShallowWater.periodic_forcing_frames">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.periodic_forcing_frames">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">periodic_forcing_frames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TensorLike</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The Well&#39;s height forcing at the time of each saved frame [m/hour].</span>
+
+<span class="sd">        The forcing as the solver applies it: projected on the degrees below</span>
+<span class="sd">        ``lmax``, then truncated to the grid of the saved fields.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            batch: Number of simulations B.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            F, shape (B, n_frames, *output_grid.shape, 1), float32 on the CPU.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">periodic</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;periodic_forcing_frames requires the periodic forcing&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">output_lmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span><span class="o">.</span><span class="n">lmax</span>
+        <span class="n">frames</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">):</span>
+            <span class="n">time</span> <span class="o">=</span> <span class="mi">3600</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt_save</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">skip_nt</span> <span class="o">+</span> <span class="n">frame</span><span class="p">)</span>
+            <span class="n">forcing</span> <span class="o">=</span> <span class="n">periodic_height_forcing</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">periodic</span><span class="p">,</span> <span class="n">time</span><span class="p">)</span>
+            <span class="n">coefficients</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tril</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="o">.</span><span class="n">sht</span><span class="p">(</span><span class="n">forcing</span><span class="p">[</span><span class="kc">None</span><span class="p">]))</span>
+            <span class="n">truncated</span> <span class="o">=</span> <span class="n">coefficients</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">output_lmax</span><span class="p">,</span> <span class="p">:</span><span class="n">output_lmax</span><span class="p">]</span>
+            <span class="n">field</span> <span class="o">=</span> <span class="mi">3600</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span><span class="o">.</span><span class="n">isht</span><span class="p">(</span><span class="n">truncated</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">())</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># (n_frames, *grid, 1)</span>
+        <span class="c1"># The same forcing for every simulation: a broadcast view, not B copies</span>
+        <span class="k">return</span> <span class="n">fields</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="o">*</span><span class="n">fields</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SphericalShallowWater.forward_batch">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.forward_batch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward_batch</span><span class="p">(</span>  <span class="c1"># noqa: PLR0912, PLR0915</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">x</span><span class="p">:</span> <span class="n">TensorLike</span><span class="p">,</span>
+        <span class="n">allow_failures</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">num_workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">random_seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">TensorLike</span><span class="p">,</span> <span class="n">TensorLike</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run one simulation per row of x, ``batch_size`` of them at a time.</span>
+
+<span class="sd">        Every random draw of a simulation comes from generators seeded from</span>
+<span class="sd">        ``random_seed`` and the row of the simulation in x. Without ``random_seed``</span>
+<span class="sd">        the seed is one integer drawn from the global torch generator, which</span>
+<span class="sd">        ``sample_inputs`` has seeded with the seed of the sample.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            x: Parameter rows (n, n_parameters), columns ordered as ``param_names``.</span>
+<span class="sd">            allow_failures: Kept for the autosim interface; non-finite simulations</span>
+<span class="sd">                are always dropped.</span>
+<span class="sd">            num_workers: Not supported: use ``batch_size``.</span>
+<span class="sd">            random_seed: Optional seed of the random draws.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            (y, x_valid) with y of shape (n_valid, row size): the flattened outputs</span>
+<span class="sd">            of ``row_layout`` side by side.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">del</span> <span class="n">allow_failures</span>
+        <span class="k">if</span> <span class="n">num_workers</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;SphericalShallowWater runs simulations in parallel with batch_size.&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">random_seed</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">entropy</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,))</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">entropy</span> <span class="o">=</span> <span class="n">random_seed</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">initial_condition</span> <span class="o">==</span> <span class="s2">&quot;era5&quot;</span><span class="p">:</span>
+            <span class="n">column</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_parameter_idx</span><span class="p">(</span><span class="s2">&quot;era5_time&quot;</span><span class="p">)</span>
+            <span class="n">index</span> <span class="o">=</span> <span class="n">era5_time_index</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="n">column</span><span class="p">])</span>  <span class="c1"># the times of the store</span>
+            <span class="n">x</span><span class="p">[:,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">ERA5_STEP_HOURS</span> <span class="o">*</span> <span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+        <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">valid_rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">):</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">]</span>
+            <span class="n">batch</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">row_numbers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="n">batch</span><span class="p">))</span>
+            <span class="n">noise_generators</span> <span class="o">=</span> <span class="n">sample_generators</span><span class="p">(</span>
+                <span class="n">entropy</span><span class="p">,</span> <span class="n">row_numbers</span><span class="p">,</span> <span class="n">INITIAL_NOISE_STREAM</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span>
+            <span class="p">)</span>
+            <span class="n">state</span><span class="p">,</span> <span class="n">coriolis</span><span class="p">,</span> <span class="n">surface_geopotential</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">initial_problem</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="n">noise_generators</span>
+            <span class="p">)</span>
+            <span class="n">drag_time</span><span class="p">,</span> <span class="n">relaxation_time</span><span class="p">,</span> <span class="n">equilibrium</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">damping_settings</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="n">coriolis</span><span class="p">,</span> <span class="n">surface_geopotential</span>
+            <span class="p">)</span>
+            <span class="n">skebs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">skebs_forcing</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span>
+                <span class="n">sample_generators</span><span class="p">(</span><span class="n">entropy</span><span class="p">,</span> <span class="n">row_numbers</span><span class="p">,</span> <span class="n">SKEBS_STREAM</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">sppt_generators</span> <span class="o">=</span> <span class="n">sample_generators</span><span class="p">(</span>
+                <span class="n">entropy</span><span class="p">,</span> <span class="n">row_numbers</span><span class="p">,</span> <span class="n">SPPT_STREAM</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span>
+            <span class="p">)</span>
+            <span class="n">n_saves</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">T</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt_save</span><span class="p">)</span>
+            <span class="n">first_frame_time</span> <span class="o">=</span> <span class="mi">3600</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt_save</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">skip_nt</span>  <span class="c1"># [s]</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="n">integrate_trajectories</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="p">,</span>
+                <span class="n">state</span><span class="p">,</span>
+                <span class="n">n_saves</span><span class="o">=</span><span class="n">n_saves</span><span class="p">,</span>
+                <span class="n">steps_per_save</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">steps_per_save</span><span class="p">,</span>
+                <span class="n">skip_nt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">skip_nt</span><span class="p">,</span>
+                <span class="n">coriolis</span><span class="o">=</span><span class="n">coriolis</span><span class="p">,</span>
+                <span class="n">surface_geopotential</span><span class="o">=</span><span class="n">surface_geopotential</span><span class="p">,</span>
+                <span class="n">drag_time</span><span class="o">=</span><span class="n">drag_time</span><span class="p">,</span>
+                <span class="n">relaxation_time</span><span class="o">=</span><span class="n">relaxation_time</span><span class="p">,</span>
+                <span class="n">equilibrium_geopotential</span><span class="o">=</span><span class="n">equilibrium</span><span class="p">,</span>
+                <span class="n">skebs</span><span class="o">=</span><span class="n">skebs</span><span class="p">,</span>
+                <span class="n">sppt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sppt</span><span class="p">,</span>
+                <span class="n">sppt_generators</span><span class="o">=</span><span class="n">sppt_generators</span><span class="p">,</span>
+                <span class="n">periodic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">periodic</span><span class="p">,</span>
+                <span class="n">return_additional_input_fields</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">return_additional_input_fields</span><span class="p">,</span>
+                <span class="n">return_energy_budget</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">return_energy_budget</span><span class="p">,</span>
+                <span class="n">return_forcing_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">return_forcing_state</span><span class="p">,</span>
+                <span class="n">output_dynamics</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Baseline: the solver at the band limit of the saved fields, from the</span>
+            <span class="c1"># truncated first saved frame</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">return_baseline</span><span class="p">:</span>
+                <span class="n">low</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_dynamics</span>
+                <span class="n">low_coriolis</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">coriolis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">coefficients</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dynamics</span><span class="o">.</span><span class="n">sht</span><span class="p">(</span><span class="n">coriolis</span><span class="p">)</span>
+                    <span class="n">low_coriolis</span> <span class="o">=</span> <span class="n">low</span><span class="o">.</span><span class="n">isht</span><span class="p">(</span><span class="n">coefficients</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span><span class="p">,</span> <span class="p">:</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span><span class="p">])</span>
+                <span class="n">low_surface</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">surface_geopotential</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">low_surface</span> <span class="o">=</span> <span class="n">surface_geopotential</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span><span class="p">,</span> <span class="p">:</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span><span class="p">]</span>
+                <span class="n">low_equilibrium</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">equilibrium</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">low_equilibrium</span> <span class="o">=</span> <span class="n">equilibrium</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span><span class="p">,</span> <span class="p">:</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span><span class="p">]</span>
+                <span class="c1"># The forced degrees stop at the band limit of the baseline</span>
+                <span class="n">low_skebs</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">skebs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">skebs</span><span class="o">.</span><span class="n">degree_min</span> <span class="o">&lt;=</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">low_skebs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">skebs_forcing</span><span class="p">(</span>
+                        <span class="n">rows</span><span class="p">,</span>
+                        <span class="n">low</span><span class="p">,</span>
+                        <span class="n">sample_generators</span><span class="p">(</span>
+                            <span class="n">entropy</span><span class="p">,</span> <span class="n">row_numbers</span><span class="p">,</span> <span class="n">BASELINE_STREAM</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span>
+                        <span class="p">),</span>
+                        <span class="n">degree_max</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">skebs</span><span class="o">.</span><span class="n">degree_max</span><span class="p">,</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="n">baseline_sppt_generators</span> <span class="o">=</span> <span class="n">sample_generators</span><span class="p">(</span>
+                    <span class="n">entropy</span><span class="p">,</span> <span class="n">row_numbers</span><span class="p">,</span> <span class="n">BASELINE_SPPT_STREAM</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span>
+                <span class="p">)</span>
+                <span class="n">baseline_output</span> <span class="o">=</span> <span class="n">integrate_trajectories</span><span class="p">(</span>
+                    <span class="n">low</span><span class="p">,</span>
+                    <span class="n">output</span><span class="p">[</span><span class="s2">&quot;first_frame_state&quot;</span><span class="p">][</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span><span class="p">,</span> <span class="p">:</span> <span class="n">low</span><span class="o">.</span><span class="n">lmax</span><span class="p">],</span>
+                    <span class="n">n_saves</span><span class="o">=</span><span class="n">n_saves</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">skip_nt</span><span class="p">,</span>
+                    <span class="n">steps_per_save</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">output_steps_per_save</span><span class="p">,</span>
+                    <span class="n">skip_nt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">coriolis</span><span class="o">=</span><span class="n">low_coriolis</span><span class="p">,</span>
+                    <span class="n">surface_geopotential</span><span class="o">=</span><span class="n">low_surface</span><span class="p">,</span>
+                    <span class="n">drag_time</span><span class="o">=</span><span class="n">drag_time</span><span class="p">,</span>
+                    <span class="n">relaxation_time</span><span class="o">=</span><span class="n">relaxation_time</span><span class="p">,</span>
+                    <span class="n">equilibrium_geopotential</span><span class="o">=</span><span class="n">low_equilibrium</span><span class="p">,</span>
+                    <span class="n">skebs</span><span class="o">=</span><span class="n">low_skebs</span><span class="p">,</span>
+                    <span class="n">sppt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sppt</span><span class="p">,</span>
+                    <span class="n">sppt_generators</span><span class="o">=</span><span class="n">baseline_sppt_generators</span><span class="p">,</span>
+                    <span class="n">periodic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">periodic</span><span class="p">,</span>
+                    <span class="n">start_time</span><span class="o">=</span><span class="n">first_frame_time</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">output</span><span class="p">[</span><span class="s2">&quot;baseline&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">baseline_output</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">return_periodic_forcing</span><span class="p">:</span>
+                <span class="n">output</span><span class="p">[</span><span class="s2">&quot;periodic_forcing&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">periodic_forcing_frames</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">return_constant_fields</span><span class="p">:</span>
+                <span class="n">fields</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">constant_fields_on_grid</span><span class="p">(</span>
+                    <span class="n">batch</span><span class="p">,</span> <span class="n">coriolis</span><span class="p">,</span> <span class="n">surface_geopotential</span>
+                <span class="p">)</span>
+                <span class="n">output</span><span class="p">[</span><span class="s2">&quot;constant_fields&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span>
+
+            <span class="n">flat_outputs</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="p">:</span>
+                <span class="n">flat_outputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">start_dim</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">flat_rows</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">flat_outputs</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">finite</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">flat_rows</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">flat_rows</span><span class="p">[</span><span class="n">finite</span><span class="p">])</span>
+            <span class="n">valid_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="n">finite</span><span class="p">])</span>
+
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">results</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">valid_rows</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">TensorLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TensorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;One simulation (the autosim single-sample contract).&quot;&quot;&quot;</span>
+        <span class="n">y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">forward_batch</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">y</span>
+
+<div class="viewcode-block" id="SphericalShallowWater.forward_samples_spatiotemporal">
+<a class="viewcode-back" href="../../../../../reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.forward_samples_spatiotemporal">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward_samples_spatiotemporal</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">random_seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">ensure_exact_n</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run n simulations and return them in the autosim spatiotemporal format.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            n: Number of simulations.</span>
+<span class="sd">            random_seed: Seed of the parameter sample and of every random draw.</span>
+<span class="sd">            ensure_exact_n: Replace failed simulations until n succeed.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ``{&quot;data&quot;: (n, time, *grid.shape, 3), &quot;constant_scalars&quot;: (n,</span>
+<span class="sd">            n_parameters), &quot;constant_fields&quot;: (n, *grid.shape, 2) or None,</span>
+<span class="sd">            &quot;grid_type&quot;: str}``, and when requested ``&quot;additional_input_fields&quot;``</span>
+<span class="sd">            (n, time, *grid.shape, 3), ``&quot;energy_budget&quot;`` (n, time, 9),</span>
+<span class="sd">            ``&quot;forcing_state&quot;`` (n, time, *grid.shape, 2), ``&quot;periodic_forcing&quot;``</span>
+<span class="sd">            (n, time, *grid.shape, 1) and ``&quot;baseline&quot;`` (n, time, *grid.shape, 3).</span>
+<span class="sd">            With ``output_lmax`` the grid is that of the saved fields.</span>
+<span class="sd">            ``grid_type`` is the torch-harmonics name of that grid</span>
+<span class="sd">            (``self.output_grid.grid_type``), a plain string, so</span>
+<span class="sd">            ``torch.load(weights_only=True)`` reads it back.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_forward_batch_with_optional_retries</span><span class="p">(</span>
+            <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="n">random_seed</span><span class="p">,</span> <span class="n">ensure_exact_n</span><span class="o">=</span><span class="n">ensure_exact_n</span>
+        <span class="p">)</span>
+        <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;constant_scalars&quot;</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
+            <span class="s2">&quot;constant_fields&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;grid_type&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_grid</span><span class="o">.</span><span class="n">grid_type</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">offset</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">shape</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">row_layout</span><span class="p">:</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+            <span class="n">payload</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:,</span> <span class="n">offset</span> <span class="p">:</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">size</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">*</span><span class="n">shape</span><span class="p">)</span>
+            <span class="n">offset</span> <span class="o">+=</span> <span class="n">size</span>
+        <span class="k">return</span> <span class="n">payload</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Alan Turing Institute
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  Copyright &copy; 2026
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

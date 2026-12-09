@@ -1,0 +1,1711 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; AutoSim: simulation data generation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=7f8ff830"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/AS.png" class="logo__image only-light" alt="AutoSim: simulation data generation - Home"/>
+    <img src="_static/AS.png" class="logo__image only-dark pst-js-only" alt="AutoSim: simulation data generation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Welcome to AutoSim
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="tutorials/index.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/visualize.html">Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/stratified.html">Stratified sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/synthetic.html">Synthetic performance datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="reference/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="reference/core/index.html">Core Modules</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/core/cli.html">autosim.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/core/device.html">autosim.device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/core/era5.html">autosim.era5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/core/logging.html">autosim.logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/core/types.html">autosim.types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/core/utils.html">autosim.utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/core/validation.html">autosim.validation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="reference/simulations/index.html">Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/simulations/base.html">autosim.simulations.base</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="reference/simulations/spatiotemporal/index.html">Spatiotemporal Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="reference/simulations/spatiotemporal/advection_diffusion.html">autosim.simulations.spatiotemporal.advection_diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="reference/simulations/spatiotemporal/advection_diffusion_multichannel.html">autosim.simulations.spatiotemporal.advection_diffusion_multichannel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="reference/simulations/spatiotemporal/gray_scott.html">autosim.simulations.spatiotemporal.gray_scott</a></li>
+<li class="toctree-l4"><a class="reference internal" href="reference/simulations/spatiotemporal/gross_pitaevskii.html">autosim.simulations.spatiotemporal.gross_pitaevskii</a></li>
+<li class="toctree-l4"><a class="reference internal" href="reference/simulations/spatiotemporal/navier_stokes_conditioned.html">autosim.simulations.spatiotemporal.navier_stokes_conditioned</a></li>
+<li class="toctree-l4"><a class="reference internal" href="reference/simulations/spatiotemporal/reaction_diffusion.html">autosim.simulations.spatiotemporal.reaction_diffusion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/simulations/double_pendulum.html">autosim.simulations.double_pendulum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/simulations/epidemic.html">autosim.simulations.epidemic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/simulations/flow_problem.html">autosim.simulations.flow_problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/simulations/projectile.html">autosim.simulations.projectile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/simulations/seir.html">autosim.simulations.seir</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="reference/experimental/index.html">Experimental Simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/experimental/burgers_1d.html">autosim.experimental.simulations.burgers_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/experimental/compressible_fluid.html">autosim.experimental.simulations.compressible_fluid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/experimental/hydrodynamics_2d.html">autosim.experimental.simulations.hydrodynamics_2d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/experimental/kuramoto_sivashinsky_1d.html">autosim.experimental.simulations.kuramoto_sivashinsky_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/experimental/lattice_boltzmann.html">autosim.experimental.simulations.lattice_boltzmann</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/experimental/shallow_water.html">autosim.experimental.simulations.shallow_water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/experimental/shallow_water_1d.html">autosim.experimental.simulations.shallow_water_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/experimental/shallow_water_sphere.html">autosim.experimental.simulations.shallow_water_sphere</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/alan-turing-institute/autosim" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/alan-turing-institute/autosim/issues/new?title=Issue%20on%20page%20%2Fgenindex.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#K"><strong>K</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.adams_bashforth_step">adams_bashforth_step() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.adams_bashforth_step">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.advance_pattern">advance_pattern() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.advance_pattern">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water.html#autosim.experimental.simulations.shallow_water_stepper.advance_swe_2d">advance_swe_2d() (in module autosim.experimental.simulations.shallow_water_stepper)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/advection_diffusion_multichannel.html#autosim.simulations.spatiotemporal.advection_diffusion_multichannel.advection_diffusion_rhs">advection_diffusion_rhs() (in module autosim.simulations.spatiotemporal.advection_diffusion_multichannel)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/advection_diffusion.html#autosim.simulations.spatiotemporal.advection_diffusion.AdvectionDiffusion">AdvectionDiffusion (class in autosim.simulations.spatiotemporal.advection_diffusion)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/advection_diffusion_multichannel.html#autosim.simulations.spatiotemporal.advection_diffusion_multichannel.AdvectionDiffusionMultichannel">AdvectionDiffusionMultichannel (class in autosim.simulations.spatiotemporal.advection_diffusion_multichannel)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcingSettings.amplitude">amplitude (PeriodicForcingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.PeriodicForcingSettings.amplitude">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id14">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptSettings.amplitudes">amplitudes (SpptSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SpptSettings.amplitudes">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id56">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.autoregressive_parameter">autoregressive_parameter() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.autoregressive_parameter">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.cli
+
+      <ul>
+        <li><a href="reference/core/cli.html#module-autosim.cli">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.device
+
+      <ul>
+        <li><a href="reference/core/device.html#module-autosim.device">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.era5
+
+      <ul>
+        <li><a href="reference/core/era5.html#module-autosim.era5">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.burgers_1d
+
+      <ul>
+        <li><a href="reference/experimental/burgers_1d.html#module-autosim.experimental.simulations.burgers_1d">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.compressible_fluid
+
+      <ul>
+        <li><a href="reference/experimental/compressible_fluid.html#module-autosim.experimental.simulations.compressible_fluid">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.hydrodynamics_2d
+
+      <ul>
+        <li><a href="reference/experimental/hydrodynamics_2d.html#module-autosim.experimental.simulations.hydrodynamics_2d">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.kuramoto_sivashinsky_1d
+
+      <ul>
+        <li><a href="reference/experimental/kuramoto_sivashinsky_1d.html#module-autosim.experimental.simulations.kuramoto_sivashinsky_1d">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.lattice_boltzmann
+
+      <ul>
+        <li><a href="reference/experimental/lattice_boltzmann.html#module-autosim.experimental.simulations.lattice_boltzmann">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water.html#module-autosim.experimental.simulations.shallow_water">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_1d
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_1d.html#module-autosim.experimental.simulations.shallow_water_1d">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere.diagnostics
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.diagnostics">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere.dynamics
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.dynamics">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere.forcing
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.forcing">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere.initial_conditions
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.initial_conditions">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere.integration
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.integration">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere.rotation
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.rotation">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere.settings
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.settings">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.experimental.simulations.shallow_water_sphere.simulator
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.simulator">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.logging
+
+      <ul>
+        <li><a href="reference/core/logging.html#module-autosim.logging">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.base
+
+      <ul>
+        <li><a href="reference/simulations/base.html#module-autosim.simulations.base">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.double_pendulum
+
+      <ul>
+        <li><a href="reference/simulations/double_pendulum.html#module-autosim.simulations.double_pendulum">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.epidemic
+
+      <ul>
+        <li><a href="reference/simulations/epidemic.html#module-autosim.simulations.epidemic">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.flow_problem
+
+      <ul>
+        <li><a href="reference/simulations/flow_problem.html#module-autosim.simulations.flow_problem">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.projectile
+
+      <ul>
+        <li><a href="reference/simulations/projectile.html#module-autosim.simulations.projectile">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.seir
+
+      <ul>
+        <li><a href="reference/simulations/seir.html#module-autosim.simulations.seir">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.spatiotemporal.advection_diffusion
+
+      <ul>
+        <li><a href="reference/simulations/spatiotemporal/advection_diffusion.html#module-autosim.simulations.spatiotemporal.advection_diffusion">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.spatiotemporal.advection_diffusion_multichannel
+
+      <ul>
+        <li><a href="reference/simulations/spatiotemporal/advection_diffusion_multichannel.html#module-autosim.simulations.spatiotemporal.advection_diffusion_multichannel">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.spatiotemporal.gray_scott
+
+      <ul>
+        <li><a href="reference/simulations/spatiotemporal/gray_scott.html#module-autosim.simulations.spatiotemporal.gray_scott">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.spatiotemporal.gross_pitaevskii
+
+      <ul>
+        <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#module-autosim.simulations.spatiotemporal.gross_pitaevskii">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.spatiotemporal.navier_stokes_conditioned
+
+      <ul>
+        <li><a href="reference/simulations/spatiotemporal/navier_stokes_conditioned.html#module-autosim.simulations.spatiotemporal.navier_stokes_conditioned">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.simulations.spatiotemporal.reaction_diffusion
+
+      <ul>
+        <li><a href="reference/simulations/spatiotemporal/reaction_diffusion.html#module-autosim.simulations.spatiotemporal.reaction_diffusion">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.types
+
+      <ul>
+        <li><a href="reference/core/types.html#module-autosim.types">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.utils
+
+      <ul>
+        <li><a href="reference/core/utils.html#module-autosim.utils">module</a>
+</li>
+      </ul></li>
+      <li>
+    autosim.validation
+
+      <ul>
+        <li><a href="reference/core/validation.html#module-autosim.validation">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.balance_state">balance_state() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.balance_state">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.balanced_geopotential">balanced_geopotential() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.balanced_geopotential">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/core/cli.html#autosim.cli.build_simulator">build_simulator() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/experimental/burgers_1d.html#autosim.experimental.simulations.burgers_1d.Burgers1D">Burgers1D (class in autosim.experimental.simulations.burgers_1d)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/core/validation.html#autosim.validation.ValidationMixin.check_covariance">check_covariance() (ValidationMixin static method)</a>
+</li>
+      <li><a href="reference/core/device.html#autosim.device.check_model_device">check_model_device() (in module autosim.device)</a>
+</li>
+      <li><a href="reference/core/validation.html#autosim.validation.ValidationMixin.check_pair">check_pair() (ValidationMixin static method)</a>
+</li>
+      <li><a href="reference/core/validation.html#autosim.validation.ValidationMixin.check_tensor_is_2d">check_tensor_is_2d() (ValidationMixin static method)</a>
+</li>
+      <li><a href="reference/core/device.html#autosim.device.check_torch_device_is_available">check_torch_device_is_available() (in module autosim.device)</a>
+</li>
+      <li><a href="reference/core/validation.html#autosim.validation.ValidationMixin.check_vector">check_vector() (ValidationMixin static method)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.Era5Settings.climatology_store">climatology_store (Era5Settings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.Era5Settings.climatology_store">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id9">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptSettings.clip">clip (SpptSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SpptSettings.clip">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id59">[2]</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.combine_stratified_splits">combine_stratified_splits() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.complex_noise">complex_noise() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.complex_noise">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.compress_orography">compress_orography() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.compress_orography">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/compressible_fluid.html#autosim.experimental.simulations.compressible_fluid.CompressibleFluid2D">CompressibleFluid2D (class in autosim.experimental.simulations.compressible_fluid)</a>
+</li>
+      <li><a href="reference/simulations/double_pendulum.html#autosim.simulations.double_pendulum.compute_kinetic_energy">compute_kinetic_energy() (in module autosim.simulations.double_pendulum)</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.compute_normalization_stats">compute_normalization_stats() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/navier_stokes_conditioned.html#autosim.simulations.spatiotemporal.navier_stokes_conditioned.ConditionedNavierStokes2D">ConditionedNavierStokes2D (class in autosim.simulations.spatiotemporal.navier_stokes_conditioned)</a>
+</li>
+      <li><a href="reference/core/logging.html#autosim.logging.configure_logging">configure_logging() (in module autosim.logging)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.constant_fields_on_grid">constant_fields_on_grid() (SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.constant_fields_on_grid">[1]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.coriolis_parameter">coriolis_parameter() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.coriolis_parameter">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsSettings.correlation_time">correlation_time (SkebsSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SkebsSettings.correlation_time">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id24">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptSettings.correlation_times">correlation_times (SpptSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SpptSettings.correlation_times">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id58">[2]</a>
+</li>
+      <li><a href="reference/experimental/lattice_boltzmann.html#autosim.experimental.simulations.lattice_boltzmann.curl_2d">curl_2d() (in module autosim.experimental.simulations.lattice_boltzmann)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.StepState.damped_state">damped_state (StepState attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.StepState.damped_state">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id62">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.damping_settings">damping_settings() (SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.damping_settings">[1]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.DampingSettings">DampingSettings (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.DampingSettings">(class in autosim.experimental.simulations.shallow_water_sphere.settings)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcingSettings.day">day (PeriodicForcingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.PeriodicForcingSettings.day">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id17">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcingSettings.declination">declination (PeriodicForcingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.PeriodicForcingSettings.declination">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id16">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsSettings.degree_max">degree_max (SkebsSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SkebsSettings.degree_max">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id27">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsSettings.degree_min">degree_min (SkebsSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SkebsSettings.degree_min">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id26">[2]</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.degree_power">degree_power() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.diagnostics.degree_power">(in module autosim.experimental.simulations.shallow_water_sphere.diagnostics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/core/device.html#autosim.device.TorchDeviceMixin.device">device (TorchDeviceMixin attribute)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dissipation_taper">dissipation_taper() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.dissipation_taper">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/double_pendulum.html#autosim.simulations.double_pendulum.double_pendulum_equations">double_pendulum_equations() (in module autosim.simulations.double_pendulum)</a>
+</li>
+      <li><a href="reference/simulations/double_pendulum.html#autosim.simulations.double_pendulum.DoublePendulum">DoublePendulum (class in autosim.simulations.double_pendulum)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.StepState.drag">drag (StepState attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.StepState.drag">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id64">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.DampingSettings.drag_time">drag_time (DampingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.DampingSettings.drag_time">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id1">[2]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/core/era5.html#autosim.era5.Era5Fields.eastward">eastward (Era5Fields attribute)</a>, <a href="reference/core/era5.html#id1">[1]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.integration.energy_changes_of_step">energy_changes_of_step() (in module autosim.experimental.simulations.shallow_water_sphere.integration)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsSettings.energy_rate">energy_rate (SkebsSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SkebsSettings.energy_rate">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id23">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsForcing.energy_rate">energy_rate() (SkebsForcing method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.SkebsForcing.energy_rate">[1]</a>
+</li>
+      <li><a href="reference/simulations/epidemic.html#autosim.simulations.epidemic.Epidemic">Epidemic (class in autosim.simulations.epidemic)</a>
+</li>
+      <li><a href="reference/core/era5.html#autosim.era5.era5_hours">era5_hours() (in module autosim.era5)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.era5_initial_condition">era5_initial_condition() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.era5_initial_condition">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.era5_problem">era5_problem() (SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.era5_problem">[1]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.era5_source_dynamics">era5_source_dynamics() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.era5_source_dynamics">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/core/era5.html#autosim.era5.era5_time_index">era5_time_index() (in module autosim.era5)</a>
+</li>
+      <li><a href="reference/core/era5.html#autosim.era5.Era5Fields">Era5Fields (class in autosim.era5)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.Era5Settings">Era5Settings (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.Era5Settings">(class in autosim.experimental.simulations.shallow_water_sphere.settings)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/kuramoto_sivashinsky_1d.html#autosim.experimental.simulations.kuramoto_sivashinsky_1d.estimate_ks_lyapunov">estimate_ks_lyapunov() (in module autosim.experimental.simulations.kuramoto_sivashinsky_1d)</a>
+</li>
+      <li><a href="reference/simulations/projectile.html#autosim.simulations.projectile.event">event() (in module autosim.simulations.projectile)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/simulations/projectile.html#autosim.simulations.projectile.f">f() (in module autosim.simulations.projectile)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.fields_to_spectral">fields_to_spectral() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.fields_to_spectral">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/flow_problem.html#autosim.simulations.flow_problem.FlowProblem">FlowProblem (class in autosim.simulations.flow_problem)</a>
+</li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.forward">forward() (Simulator method)</a>
+
+      <ul>
+        <li><a href="reference/simulations/base.html#autosim.simulations.base.TorchSimulator.forward">(TorchSimulator method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.forward_batch">forward_batch() (Simulator method)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.forward_batch">(SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.forward_batch">[1]</a>
+</li>
+        <li><a href="reference/simulations/base.html#autosim.simulations.base.TorchSimulator.forward_batch">(TorchSimulator method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/spatiotemporal/advection_diffusion_multichannel.html#autosim.simulations.spatiotemporal.advection_diffusion_multichannel.AdvectionDiffusionMultichannel.forward_samples_spatiotemporal">forward_samples_spatiotemporal() (AdvectionDiffusionMultichannel method)</a>
+
+      <ul>
+        <li><a href="reference/experimental/compressible_fluid.html#autosim.experimental.simulations.compressible_fluid.CompressibleFluid2D.forward_samples_spatiotemporal">(CompressibleFluid2D method)</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/navier_stokes_conditioned.html#autosim.simulations.spatiotemporal.navier_stokes_conditioned.ConditionedNavierStokes2D.forward_samples_spatiotemporal">(ConditionedNavierStokes2D method)</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/gray_scott.html#autosim.simulations.spatiotemporal.gray_scott.GrayScott.forward_samples_spatiotemporal">(GrayScott method)</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#autosim.simulations.spatiotemporal.gross_pitaevskii.GrossPitaevskiiEquation2D.forward_samples_spatiotemporal">(GrossPitaevskiiEquation2D method)</a>
+</li>
+        <li><a href="reference/experimental/hydrodynamics_2d.html#autosim.experimental.simulations.hydrodynamics_2d.Hydrodynamics2D.forward_samples_spatiotemporal">(Hydrodynamics2D method)</a>
+</li>
+        <li><a href="reference/experimental/lattice_boltzmann.html#autosim.experimental.simulations.lattice_boltzmann.LatticeBoltzmann.forward_samples_spatiotemporal">(LatticeBoltzmann method)</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/reaction_diffusion.html#autosim.simulations.spatiotemporal.reaction_diffusion.ReactionDiffusion.forward_samples_spatiotemporal">(ReactionDiffusion method)</a>
+</li>
+        <li><a href="reference/experimental/shallow_water.html#autosim.experimental.simulations.shallow_water.ShallowWater2D.forward_samples_spatiotemporal">(ShallowWater2D method)</a>
+</li>
+        <li><a href="reference/simulations/base.html#autosim.simulations.base.SpatioTemporalSimulator.forward_samples_spatiotemporal">(SpatioTemporalSimulator method)</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.forward_samples_spatiotemporal">(SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.forward_samples_spatiotemporal">[1]</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.GlobalBackscatterSettings.fraction">fraction (GlobalBackscatterSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.GlobalBackscatterSettings.fraction">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id10">[2]</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.LocalBackscatterSettings.fraction">(LocalBackscatterSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.LocalBackscatterSettings.fraction">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id12">[2]</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.galewsky_initial_condition">galewsky_initial_condition() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.galewsky_initial_condition">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#autosim.simulations.spatiotemporal.gross_pitaevskii.generate_complex_potential">generate_complex_potential() (in module autosim.simulations.spatiotemporal.gross_pitaevskii)</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.generate_dataset_splits">generate_dataset_splits() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.generate_normalization_stats_yaml">generate_normalization_stats_yaml() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/core/utils.html#autosim.utils.generate_output_data">generate_output_data() (in module autosim.utils)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#autosim.simulations.spatiotemporal.gross_pitaevskii.generate_static_disorder">generate_static_disorder() (in module autosim.simulations.spatiotemporal.gross_pitaevskii)</a>
+</li>
+      <li><a href="reference/core/era5.html#autosim.era5.Era5Fields.geopotential">geopotential (Era5Fields attribute)</a>, <a href="reference/core/era5.html#id0">[1]</a>
+</li>
+      <li><a href="reference/core/logging.html#autosim.logging.get_configured_logger">get_configured_logger() (in module autosim.logging)</a>
+</li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.get_outputs_as_dict">get_outputs_as_dict() (Simulator method)</a>
+</li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.get_parameter_idx">get_parameter_idx() (Simulator method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/core/cli.html#autosim.cli.get_per_strata_counts">get_per_strata_counts() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/core/device.html#autosim.device.get_torch_device">get_torch_device() (in module autosim.device)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.global_dissipation_rate">global_dissipation_rate() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.global_dissipation_rate">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.global_integral">global_integral() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.diagnostics.global_integral">(in module autosim.experimental.simulations.shallow_water_sphere.diagnostics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.GlobalBackscatterSettings">GlobalBackscatterSettings (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.GlobalBackscatterSettings">(class in autosim.experimental.simulations.shallow_water_sphere.settings)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#autosim.simulations.spatiotemporal.gross_pitaevskii.GPESimulator2D">GPESimulator2D (class in autosim.simulations.spatiotemporal.gross_pitaevskii)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/gray_scott.html#autosim.simulations.spatiotemporal.gray_scott.GrayScott">GrayScott (class in autosim.simulations.spatiotemporal.gray_scott)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#autosim.simulations.spatiotemporal.gross_pitaevskii.GrossPitaevskiiEquation2D">GrossPitaevskiiEquation2D (class in autosim.simulations.spatiotemporal.gross_pitaevskii)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.height_error_norms">height_error_norms() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.diagnostics.height_error_norms">(in module autosim.experimental.simulations.shallow_water_sphere.diagnostics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.height_power_spectrum">height_power_spectrum() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.diagnostics.height_power_spectrum">(in module autosim.experimental.simulations.shallow_water_sphere.diagnostics)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/hydrodynamics_2d.html#autosim.experimental.simulations.hydrodynamics_2d.Hydrodynamics2D">Hydrodynamics2D (class in autosim.experimental.simulations.hydrodynamics_2d)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.StepState.hyperdiffusion">hyperdiffusion (StepState attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.StepState.hyperdiffusion">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id63">[2]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.in_dim">in_dim (Simulator property)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.GlobalBackscatterSettings.include_drag">include_drag (GlobalBackscatterSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.GlobalBackscatterSettings.include_drag">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id11">[2]</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.LocalBackscatterSettings.include_drag">(LocalBackscatterSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.LocalBackscatterSettings.include_drag">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id13">[2]</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcing.increment">increment() (PeriodicForcing method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.PeriodicForcing.increment">[1]</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsForcing.increment">(SkebsForcing method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.SkebsForcing.increment">[1]</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptForcing.increment">(SpptForcing method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.SpptForcing.increment">[1]</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.increment_to_fields">increment_to_fields() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.increment_to_fields">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.initial_problem">initial_problem() (SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.initial_problem">[1]</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#autosim.simulations.spatiotemporal.gross_pitaevskii.GPESimulator2D.initialize_state">initialize_state() (GPESimulator2D method)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.integrate_trajectories">integrate_trajectories() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.integration.integrate_trajectories">(in module autosim.experimental.simulations.shallow_water_sphere.integration)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.invariants">invariants() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.diagnostics.invariants">(in module autosim.experimental.simulations.shallow_water_sphere.diagnostics)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.kinetic_energy_spectrum">kinetic_energy_spectrum() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.diagnostics.kinetic_energy_spectrum">(in module autosim.experimental.simulations.shallow_water_sphere.diagnostics)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.kinetic_forcing_increment">kinetic_forcing_increment() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.kinetic_forcing_increment">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/kuramoto_sivashinsky_1d.html#autosim.experimental.simulations.kuramoto_sivashinsky_1d.KuramotoSivashinsky1D">KuramotoSivashinsky1D (class in autosim.experimental.simulations.kuramoto_sivashinsky_1d)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/core/era5.html#autosim.era5.Era5Fields.latitude">latitude (Era5Fields attribute)</a>, <a href="reference/core/era5.html#id4">[1]</a>
+</li>
+      <li><a href="reference/experimental/lattice_boltzmann.html#autosim.experimental.simulations.lattice_boltzmann.LatticeBoltzmann">LatticeBoltzmann (class in autosim.experimental.simulations.lattice_boltzmann)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptSettings.length_scales">length_scales (SpptSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SpptSettings.length_scales">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id57">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.Era5Settings.level">level (Era5Settings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.Era5Settings.level">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id6">[2]</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.list_simulators">list_simulators() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/core/era5.html#autosim.era5.load_era5_climatology">load_era5_climatology() (in module autosim.era5)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/core/era5.html#autosim.era5.load_era5_fields">load_era5_fields() (in module autosim.era5)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.local_dissipation_rate">local_dissipation_rate() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.local_dissipation_rate">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.LocalBackscatterSettings">LocalBackscatterSettings (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.LocalBackscatterSettings">(class in autosim.experimental.simulations.shallow_water_sphere.settings)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/core/validation.html#autosim.validation.ValidationMixin.logdet">logdet() (ValidationMixin static method)</a>
+</li>
+      <li><a href="reference/core/era5.html#autosim.era5.Era5Fields.longitude">longitude (Era5Fields attribute)</a>, <a href="reference/core/era5.html#id5">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/core/cli.html#autosim.cli.main">main() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.make_grid">make_grid() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.make_grid">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/core/validation.html#autosim.validation.ValidationMixin.max_eigval">max_eigval() (ValidationMixin static method)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="reference/core/cli.html#module-autosim.cli">autosim.cli</a>
+</li>
+        <li><a href="reference/core/device.html#module-autosim.device">autosim.device</a>
+</li>
+        <li><a href="reference/core/era5.html#module-autosim.era5">autosim.era5</a>
+</li>
+        <li><a href="reference/experimental/burgers_1d.html#module-autosim.experimental.simulations.burgers_1d">autosim.experimental.simulations.burgers_1d</a>
+</li>
+        <li><a href="reference/experimental/compressible_fluid.html#module-autosim.experimental.simulations.compressible_fluid">autosim.experimental.simulations.compressible_fluid</a>
+</li>
+        <li><a href="reference/experimental/hydrodynamics_2d.html#module-autosim.experimental.simulations.hydrodynamics_2d">autosim.experimental.simulations.hydrodynamics_2d</a>
+</li>
+        <li><a href="reference/experimental/kuramoto_sivashinsky_1d.html#module-autosim.experimental.simulations.kuramoto_sivashinsky_1d">autosim.experimental.simulations.kuramoto_sivashinsky_1d</a>
+</li>
+        <li><a href="reference/experimental/lattice_boltzmann.html#module-autosim.experimental.simulations.lattice_boltzmann">autosim.experimental.simulations.lattice_boltzmann</a>
+</li>
+        <li><a href="reference/experimental/shallow_water.html#module-autosim.experimental.simulations.shallow_water">autosim.experimental.simulations.shallow_water</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_1d.html#module-autosim.experimental.simulations.shallow_water_1d">autosim.experimental.simulations.shallow_water_1d</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere">autosim.experimental.simulations.shallow_water_sphere</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.diagnostics">autosim.experimental.simulations.shallow_water_sphere.diagnostics</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.dynamics">autosim.experimental.simulations.shallow_water_sphere.dynamics</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.forcing">autosim.experimental.simulations.shallow_water_sphere.forcing</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.initial_conditions">autosim.experimental.simulations.shallow_water_sphere.initial_conditions</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.integration">autosim.experimental.simulations.shallow_water_sphere.integration</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.rotation">autosim.experimental.simulations.shallow_water_sphere.rotation</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.settings">autosim.experimental.simulations.shallow_water_sphere.settings</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_sphere.html#module-autosim.experimental.simulations.shallow_water_sphere.simulator">autosim.experimental.simulations.shallow_water_sphere.simulator</a>
+</li>
+        <li><a href="reference/core/logging.html#module-autosim.logging">autosim.logging</a>
+</li>
+        <li><a href="reference/simulations/base.html#module-autosim.simulations.base">autosim.simulations.base</a>
+</li>
+        <li><a href="reference/simulations/double_pendulum.html#module-autosim.simulations.double_pendulum">autosim.simulations.double_pendulum</a>
+</li>
+        <li><a href="reference/simulations/epidemic.html#module-autosim.simulations.epidemic">autosim.simulations.epidemic</a>
+</li>
+        <li><a href="reference/simulations/flow_problem.html#module-autosim.simulations.flow_problem">autosim.simulations.flow_problem</a>
+</li>
+        <li><a href="reference/simulations/projectile.html#module-autosim.simulations.projectile">autosim.simulations.projectile</a>
+</li>
+        <li><a href="reference/simulations/seir.html#module-autosim.simulations.seir">autosim.simulations.seir</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/advection_diffusion.html#module-autosim.simulations.spatiotemporal.advection_diffusion">autosim.simulations.spatiotemporal.advection_diffusion</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/advection_diffusion_multichannel.html#module-autosim.simulations.spatiotemporal.advection_diffusion_multichannel">autosim.simulations.spatiotemporal.advection_diffusion_multichannel</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/gray_scott.html#module-autosim.simulations.spatiotemporal.gray_scott">autosim.simulations.spatiotemporal.gray_scott</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#module-autosim.simulations.spatiotemporal.gross_pitaevskii">autosim.simulations.spatiotemporal.gross_pitaevskii</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/navier_stokes_conditioned.html#module-autosim.simulations.spatiotemporal.navier_stokes_conditioned">autosim.simulations.spatiotemporal.navier_stokes_conditioned</a>
+</li>
+        <li><a href="reference/simulations/spatiotemporal/reaction_diffusion.html#module-autosim.simulations.spatiotemporal.reaction_diffusion">autosim.simulations.spatiotemporal.reaction_diffusion</a>
+</li>
+        <li><a href="reference/core/types.html#module-autosim.types">autosim.types</a>
+</li>
+        <li><a href="reference/core/utils.html#module-autosim.utils">autosim.utils</a>
+</li>
+        <li><a href="reference/core/validation.html#module-autosim.validation">autosim.validation</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.mountain_initial_condition">mountain_initial_condition() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.mountain_initial_condition">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.mountain_orography">mountain_orography() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.mountain_orography">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/core/device.html#autosim.device.move_tensors_to_device">move_tensors_to_device() (in module autosim.device)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcing.needs_undamped">needs_undamped (PeriodicForcing attribute)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptForcing.needs_undamped">(SpptForcing attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.non_zonal_energy">non_zonal_energy() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.diagnostics.non_zonal_energy">(in module autosim.experimental.simulations.shallow_water_sphere.diagnostics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/core/era5.html#autosim.era5.Era5Fields.northward">northward (Era5Fields attribute)</a>, <a href="reference/core/era5.html#id2">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.Era5Settings.orography_exponent">orography_exponent (Era5Settings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.Era5Settings.orography_exponent">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id7">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.Era5Settings.orography_shift">orography_shift (Era5Settings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.Era5Settings.orography_shift">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id8">[2]</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.out_dim">out_dim (Simulator property)</a>
+</li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.output_names">output_names (Simulator property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.param_bounds">param_bounds (Simulator property)</a>
+</li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.param_names">param_names (Simulator property)</a>
+</li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.parameters_range">parameters_range (Simulator property)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.periodic_forcing_frames">periodic_forcing_frames() (SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.periodic_forcing_frames">[1]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.periodic_forcing_increment">periodic_forcing_increment() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.periodic_forcing_increment">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.periodic_height_forcing">periodic_height_forcing() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.periodic_height_forcing">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcing">PeriodicForcing (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.PeriodicForcing">(class in autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcingSettings">PeriodicForcingSettings (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.PeriodicForcingSettings">(class in autosim.experimental.simulations.shallow_water_sphere.settings)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.physics_increment">physics_increment() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.physics_increment">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/core/utils.html#autosim.utils.plot_spatiotemporal_1d">plot_spatiotemporal_1d() (in module autosim.utils)</a>
+</li>
+      <li><a href="reference/core/utils.html#autosim.utils.plot_spatiotemporal_video">plot_spatiotemporal_video() (in module autosim.utils)</a>
+</li>
+      <li><a href="reference/simulations/projectile.html#autosim.simulations.projectile.Projectile">Projectile (class in autosim.simulations.projectile)</a>
+</li>
+      <li><a href="reference/simulations/projectile.html#autosim.simulations.projectile.ProjectileMultioutput">ProjectileMultioutput (class in autosim.simulations.projectile)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/simulations/spatiotemporal/reaction_diffusion.html#autosim.simulations.spatiotemporal.reaction_diffusion.reaction_diffusion">reaction_diffusion() (in module autosim.simulations.spatiotemporal.reaction_diffusion)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/reaction_diffusion.html#autosim.simulations.spatiotemporal.reaction_diffusion.ReactionDiffusion">ReactionDiffusion (class in autosim.simulations.spatiotemporal.reaction_diffusion)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.DampingSettings.relaxation_jet_latitude">relaxation_jet_latitude (DampingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.DampingSettings.relaxation_jet_latitude">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id4">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.DampingSettings.relaxation_jet_speed">relaxation_jet_speed (DampingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.DampingSettings.relaxation_jet_speed">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id3">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.DampingSettings.relaxation_target">relaxation_target (DampingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.DampingSettings.relaxation_target">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id2">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.DampingSettings.relaxation_time">relaxation_time (DampingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.DampingSettings.relaxation_time">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id0">[2]</a>
+</li>
+      <li><a href="reference/experimental/burgers_1d.html#autosim.experimental.simulations.burgers_1d.Burgers1D.rollout">rollout() (Burgers1D method)</a>
+
+      <ul>
+        <li><a href="reference/experimental/kuramoto_sivashinsky_1d.html#autosim.experimental.simulations.kuramoto_sivashinsky_1d.KuramotoSivashinsky1D.rollout">(KuramotoSivashinsky1D method)</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_1d.html#autosim.experimental.simulations.shallow_water_1d.ShallowWater1D.rollout">(ShallowWater1D method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.rotate_coefficients">rotate_coefficients() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.rotation.rotate_coefficients">(in module autosim.experimental.simulations.shallow_water_sphere.rotation)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.rotate_fields">rotate_fields() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.rotation.rotate_fields">(in module autosim.experimental.simulations.shallow_water_sphere.rotation)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.rotate_point">rotate_point() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.rotation.rotate_point">(in module autosim.experimental.simulations.shallow_water_sphere.rotation)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.sample_generators">sample_generators() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.sample_generators">(in module autosim.experimental.simulations.shallow_water_sphere.simulator)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/burgers_1d.html#autosim.experimental.simulations.burgers_1d.Burgers1D.sample_initial_conditions">sample_initial_conditions() (Burgers1D method)</a>
+
+      <ul>
+        <li><a href="reference/experimental/kuramoto_sivashinsky_1d.html#autosim.experimental.simulations.kuramoto_sivashinsky_1d.KuramotoSivashinsky1D.sample_initial_conditions">(KuramotoSivashinsky1D method)</a>
+</li>
+        <li><a href="reference/experimental/shallow_water_1d.html#autosim.experimental.simulations.shallow_water_1d.ShallowWater1D.sample_initial_conditions">(ShallowWater1D method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.sample_inputs">sample_inputs() (Simulator method)</a>
+
+      <ul>
+        <li><a href="reference/simulations/base.html#autosim.simulations.base.TorchSimulator.sample_inputs">(TorchSimulator method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.sampled_or_fixed">sampled_or_fixed() (SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.sampled_or_fixed">[1]</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.save_dataset_splits">save_dataset_splits() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.save_example_videos">save_example_videos() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.save_normalization_stats">save_normalization_stats() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/core/cli.html#autosim.cli.save_resolved_config">save_resolved_config() (in module autosim.cli)</a>
+</li>
+      <li><a href="reference/simulations/seir.html#autosim.simulations.seir.SEIRSimulator">SEIRSimulator (class in autosim.simulations.seir)</a>
+</li>
+      <li><a href="reference/core/validation.html#autosim.validation.set_random_seed">set_random_seed() (in module autosim.validation)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.shallow_water_tendencies">shallow_water_tendencies() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.shallow_water_tendencies">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_1d.html#autosim.experimental.simulations.shallow_water_1d.ShallowWater1D">ShallowWater1D (class in autosim.experimental.simulations.shallow_water_1d)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water.html#autosim.experimental.simulations.shallow_water.ShallowWater2D">ShallowWater2D (class in autosim.experimental.simulations.shallow_water)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/advection_diffusion_multichannel.html#autosim.simulations.spatiotemporal.advection_diffusion_multichannel.simulate_advection_diffusion">simulate_advection_diffusion() (in module autosim.simulations.spatiotemporal.advection_diffusion_multichannel)</a>
+</li>
+      <li><a href="reference/experimental/burgers_1d.html#autosim.experimental.simulations.burgers_1d.simulate_burgers_1d">simulate_burgers_1d() (in module autosim.experimental.simulations.burgers_1d)</a>
+</li>
+      <li><a href="reference/experimental/compressible_fluid.html#autosim.experimental.simulations.compressible_fluid.simulate_compressible_fluid_2d">simulate_compressible_fluid_2d() (in module autosim.experimental.simulations.compressible_fluid)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/navier_stokes_conditioned.html#autosim.simulations.spatiotemporal.navier_stokes_conditioned.simulate_conditioned_navier_stokes_2d">simulate_conditioned_navier_stokes_2d() (in module autosim.simulations.spatiotemporal.navier_stokes_conditioned)</a>
+</li>
+      <li><a href="reference/simulations/double_pendulum.html#autosim.simulations.double_pendulum.simulate_double_pendulum">simulate_double_pendulum() (in module autosim.simulations.double_pendulum)</a>
+</li>
+      <li><a href="reference/simulations/epidemic.html#autosim.simulations.epidemic.simulate_epidemic">simulate_epidemic() (in module autosim.simulations.epidemic)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#autosim.simulations.spatiotemporal.gross_pitaevskii.simulate_gpe_2d">simulate_gpe_2d() (in module autosim.simulations.spatiotemporal.gross_pitaevskii)</a>
+</li>
+      <li><a href="reference/experimental/hydrodynamics_2d.html#autosim.experimental.simulations.hydrodynamics_2d.simulate_hydrodynamics_2d">simulate_hydrodynamics_2d() (in module autosim.experimental.simulations.hydrodynamics_2d)</a>
+</li>
+      <li><a href="reference/experimental/kuramoto_sivashinsky_1d.html#autosim.experimental.simulations.kuramoto_sivashinsky_1d.simulate_kuramoto_sivashinsky_1d">simulate_kuramoto_sivashinsky_1d() (in module autosim.experimental.simulations.kuramoto_sivashinsky_1d)</a>
+</li>
+      <li><a href="reference/experimental/lattice_boltzmann.html#autosim.experimental.simulations.lattice_boltzmann.simulate_lbm_cylinder">simulate_lbm_cylinder() (in module autosim.experimental.simulations.lattice_boltzmann)</a>
+</li>
+      <li><a href="reference/simulations/projectile.html#autosim.simulations.projectile.simulate_projectile">simulate_projectile() (in module autosim.simulations.projectile)</a>
+</li>
+      <li><a href="reference/simulations/projectile.html#autosim.simulations.projectile.simulate_projectile_multioutput">simulate_projectile_multioutput() (in module autosim.simulations.projectile)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/reaction_diffusion.html#autosim.simulations.spatiotemporal.reaction_diffusion.simulate_reaction_diffusion">simulate_reaction_diffusion() (in module autosim.simulations.spatiotemporal.reaction_diffusion)</a>
+</li>
+      <li><a href="reference/simulations/seir.html#autosim.simulations.seir.simulate_seir_epidemic">simulate_seir_epidemic() (in module autosim.simulations.seir)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_1d.html#autosim.experimental.simulations.shallow_water_1d.simulate_shallow_water_1d">simulate_shallow_water_1d() (in module autosim.experimental.simulations.shallow_water_1d)</a>
+</li>
+      <li><a href="reference/simulations/spatiotemporal/gray_scott.html#autosim.simulations.spatiotemporal.gray_scott.simulate_spectral_gray_scott">simulate_spectral_gray_scott() (in module autosim.simulations.spatiotemporal.gray_scott)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water.html#autosim.experimental.simulations.shallow_water.simulate_swe_2d">simulate_swe_2d() (in module autosim.experimental.simulations.shallow_water)</a>
+</li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator">Simulator (class in autosim.simulations.base)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/simulations/projectile.html#autosim.simulations.projectile.simulator_base">simulator_base() (in module autosim.simulations.projectile)</a>
+</li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.Simulator.simulator_name">simulator_name() (Simulator class method)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater.skebs_forcing">skebs_forcing() (SphericalShallowWater method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater.skebs_forcing">[1]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsForcing">SkebsForcing (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.SkebsForcing">(class in autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsSettings">SkebsSettings (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SkebsSettings">(class in autosim.experimental.simulations.shallow_water_sphere.settings)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.solid_body_zonal_flow">solid_body_zonal_flow() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.solid_body_zonal_flow">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.SpatioTemporalSimulator">SpatioTemporalSimulator (class in autosim.simulations.base)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsSettings.spectral_slope">spectral_slope (SkebsSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SkebsSettings.spectral_slope">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id25">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.spectral_to_fields">spectral_to_fields() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.spectral_to_fields">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphereShallowWaterDynamics">SphereShallowWaterDynamics (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.SphereShallowWaterDynamics">(class in autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphericalShallowWater">SphericalShallowWater (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.simulator.SphericalShallowWater">(class in autosim.experimental.simulations.shallow_water_sphere.simulator)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.sppt_increment">sppt_increment() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.sppt_increment">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.sppt_noise_amplitudes">sppt_noise_amplitudes() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.sppt_noise_amplitudes">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.sppt_pattern_on_grid">sppt_pattern_on_grid() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.sppt_pattern_on_grid">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptForcing">SpptForcing (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.SpptForcing">(class in autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SpptSettings">SpptSettings (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.SpptSettings">(class in autosim.experimental.simulations.shallow_water_sphere.settings)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.stationary_pattern">stationary_pattern() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.stationary_pattern">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/simulations/spatiotemporal/gross_pitaevskii.html#autosim.simulations.spatiotemporal.gross_pitaevskii.GPESimulator2D.step">step() (GPESimulator2D method)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.step_damping_factors">step_damping_factors() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.step_damping_factors">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.StepState">StepState (class in autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.StepState">(class in autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.Era5Settings.store">store (Era5Settings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.Era5Settings.store">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id5">[2]</a>
+</li>
+      <li><a href="reference/core/era5.html#autosim.era5.Era5Fields.surface_geopotential">surface_geopotential (Era5Fields attribute)</a>, <a href="reference/core/era5.html#id3">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.StepState.time">time (StepState attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.StepState.time">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id60">[2]</a>
+</li>
+      <li><a href="reference/core/device.html#autosim.device.TorchDeviceError">TorchDeviceError</a>
+</li>
+      <li><a href="reference/core/device.html#autosim.device.TorchDeviceMixin">TorchDeviceMixin (class in autosim.device)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/simulations/base.html#autosim.simulations.base.TorchSimulator">TorchSimulator (class in autosim.simulations.base)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.total_energy">total_energy() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.total_energy">(in module autosim.experimental.simulations.shallow_water_sphere.dynamics)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/core/validation.html#autosim.validation.ValidationMixin.trace">trace() (ValidationMixin static method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.StepState.undamped_state">undamped_state (StepState attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.StepState.undamped_state">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id61">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.unit_rate_amplitudes">unit_rate_amplitudes() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.unit_rate_amplitudes">(in module autosim.experimental.simulations.shallow_water_sphere.forcing)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SkebsForcing.unit_tendency">unit_tendency() (SkebsForcing method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.forcing.SkebsForcing.unit_tendency">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/core/validation.html#autosim.validation.ValidationMixin">ValidationMixin (class in autosim.validation)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphereShallowWaterDynamics.vorticity_divergence">vorticity_divergence() (SphereShallowWaterDynamics method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.SphereShallowWaterDynamics.vorticity_divergence">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/kuramoto_sivashinsky_1d.html#autosim.experimental.simulations.kuramoto_sivashinsky_1d.KuramotoSivashinsky1D.warmup_state">warmup_state() (KuramotoSivashinsky1D method)</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcingSettings.width">width (PeriodicForcingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.PeriodicForcingSettings.width">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id15">[2]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.wigner_d_matrix">wigner_d_matrix() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.rotation.wigner_d_matrix">(in module autosim.experimental.simulations.shallow_water_sphere.rotation)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.SphereShallowWaterDynamics.wind">wind() (SphereShallowWaterDynamics method)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.dynamics.SphereShallowWaterDynamics.wind">[1]</a>
+</li>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.wind_error_norms">wind_error_norms() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.diagnostics.wind_error_norms">(in module autosim.experimental.simulations.shallow_water_sphere.diagnostics)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.PeriodicForcingSettings.year">year (PeriodicForcingSettings attribute)</a>, <a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.settings.PeriodicForcingSettings.year">[1]</a>, <a href="reference/experimental/shallow_water_sphere.html#id18">[2]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.zonal_jet">zonal_jet() (in module autosim.experimental.simulations.shallow_water_sphere)</a>
+
+      <ul>
+        <li><a href="reference/experimental/shallow_water_sphere.html#autosim.experimental.simulations.shallow_water_sphere.initial_conditions.zonal_jet">(in module autosim.experimental.simulations.shallow_water_sphere.initial_conditions)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Alan Turing Institute
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  Copyright &copy; 2026
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
