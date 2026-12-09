@@ -916,8 +916,48 @@ def test_momentum_forcing_includes_divergent_velocity() -> None:
     assert divergence.std().item() > 0
 
 
+def test_matched_ring_forcing_polarizations() -> None:
+    def saved_impulse(forcing_type: str) -> torch.Tensor:
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(122)
+            result = _run_small_swe(
+                amp=0.0,
+                T=0.01,
+                dt_save=0.01,
+                forcing_type=forcing_type,
+                forcing_energy_rate=2e-3,
+                return_additional_input_fields=True,
+                **FORCING_OPTIONS,
+            )
+        return result[0, ..., 3:].double()
+
+    vortical = saved_impulse("vortical")
+    longitudinal = saved_impulse("longitudinal")
+    mixed = saved_impulse("mixed")
+    torch.testing.assert_close(longitudinal[..., 1], -vortical[..., 2])
+    torch.testing.assert_close(longitudinal[..., 2], vortical[..., 1])
+    assert torch.count_nonzero(longitudinal[..., 0]) == 0
+    assert torch.count_nonzero(mixed[..., 0]) == 0
+
+    _, _, kx, ky = spectral_wavenumbers(
+        FORCING_GRID_SIZE,
+        FORCING_GRID_SIZE,
+        24.0,
+        24.0,
+        dtype=torch.float64,
+    )
+    difference = mixed[..., 1:] - vortical[..., 1:] / math.sqrt(2.0)
+    u, v = torch.fft.rfft2(difference.movedim(-1, 0)).unbind()
+    curl = kx * v - ky * u
+    divergence = kx * u + ky * v
+    assert divergence.abs().max() > 0
+    # Saved impulses have float32 precision even with a float64 integration.
+    assert curl.abs().max() < 1e-6 * divergence.abs().max()
+
+
 @pytest.mark.parametrize(
-    "forcing_type", ["vortical", "balanced", "pv_balanced", "momentum"]
+    "forcing_type",
+    ["vortical", "longitudinal", "mixed", "balanced", "pv_balanced", "momentum"],
 )
 def test_forcing_energy_is_an_ensemble_mean(forcing_type: str) -> None:
     nx = ny = 24

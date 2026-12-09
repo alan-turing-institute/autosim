@@ -1,0 +1,10 @@
+defaults:
+  - generate_data_swe_crps_64_forcing_base
+  - _self_
+
+simulator:
+  forcing_type: mixed
+  forcing_wavenumber: 3.0
+
+dataset:
+  output_dir: outputs/${now:%Y-%m-%d}/swe_crps_64_mixed_k3_${shortuuid:7}

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 import torch
+from hydra import compose, initialize_config_dir
 from omegaconf import DictConfig, OmegaConf
 
 from autosim.cli import (
@@ -342,6 +343,38 @@ def test_swe_crps_deterministic_simulator_config() -> None:
         assert OmegaConf.select(deterministic_cfg, field) == OmegaConf.select(
             aleatoric_cfg, field
         )
+
+
+@pytest.mark.parametrize(
+    ("regime", "forcing_type", "wavenumber"),
+    [("mixed_k3", "mixed", 3.0), ("vortical_k6", "vortical", 6.0)],
+)
+def test_swe_crps_64_forcing_dataset_config(
+    regime: str, forcing_type: str, wavenumber: float
+) -> None:
+    config_dir = Path(__file__).resolve().parents[1] / "src/autosim/configs"
+    with initialize_config_dir(version_base=None, config_dir=str(config_dir)):
+        cfg = compose(config_name=f"generate_data_swe_crps_64_{regime}")
+
+    sim = build_simulator(cfg.simulator)
+    assert isinstance(sim, ShallowWater2D)
+    assert (sim.nx, sim.ny) == (64, 64)
+    assert (sim.T, sim.dt_save, sim.skip_nt) == (120.0, 0.25, 160)
+    assert sim.nu == pytest.approx(1.0e-4)
+    assert sim.forcing_type == forcing_type
+    assert sim.forcing_wavenumber == wavenumber
+    assert sim.forcing_energy_rate == pytest.approx(1.5e-3)
+    assert sim.forcing_bandwidth == pytest.approx(0.7)
+    assert sim.forcing_correlation_time == 0.0
+    assert not sim.return_additional_input_fields
+    assert not sim.return_energy_budget
+    assert (
+        cfg.dataset.n_train,
+        cfg.dataset.n_valid,
+        cfg.dataset.n_test,
+    ) == (1000, 100, 100)
+    assert cfg.dataset.ensure_exact_n
+    assert not cfg.overwrite
 
 
 @pytest.mark.parametrize(
