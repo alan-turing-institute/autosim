@@ -1,0 +1,10 @@
+defaults:
+  - generate_data_swe_crps_64_matched
+  - _self_
+
+simulator:
+  forcing_type: vortical
+  forcing_wavenumber: 6.0
+
+dataset:
+  output_dir: outputs/${now:%Y-%m-%d}/swe_crps_64_vortical_k6_${shortuuid:7}

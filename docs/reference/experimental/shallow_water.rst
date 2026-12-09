@@ -118,12 +118,18 @@ than the gravity-supported defaults help prevent compressive steepening.
 Forcing choices
 ---------------
 
-``ShallowWater2D`` supports four stochastic forcing geometries in addition
-to the deterministic ``none`` mode:
+``ShallowWater2D`` supports the deterministic ``none`` mode and several
+stochastic forcing geometries.
 
 * ``vortical`` adds divergence-free velocity increments and is useful for
   unresolved rotational eddy stirring or wind-stress curl. It is the closest
   option to spectral stochastic kinetic-energy backscatter schemes.
+* ``longitudinal`` rotates each vortical velocity increment by 90 degrees,
+  giving a curl-free impulse with the same power at each Fourier mode.
+* ``mixed`` combines independent vortical and longitudinal increments with
+  weights of ``1 / sqrt(2)``. Each polarization receives half of the total
+  expected forcing energy. Like ``vortical`` and ``longitudinal``, this mode
+  applies no direct height impulse.
 * ``balanced`` adds vortical velocity together with its constant-Coriolis
   geostrophic height perturbation. This experimental joint perturbation can
   reduce immediate imbalance, although its balance is approximate on the
@@ -137,11 +143,12 @@ to the deterministic ``none`` mode:
   rotational and divergent components. It is the most direct idealization of
   stochastic wind stress for ocean-atmosphere coupling.
 
-All modes use a configurable Gaussian ring in spatial Fourier space. For
-``vortical`` and ``balanced`` forcing, the ring filters a sampled vorticity
-field before streamfunction inversion; for ``pv_balanced`` it filters a
-sampled potential-vorticity field before Helmholtz inversion; and for
-``momentum`` it filters two sampled velocity components directly.
+All stochastic modes use a configurable Gaussian ring in spatial Fourier
+space. The ``vortical``, ``longitudinal``, ``mixed`` and ``balanced`` modes
+filter sampled vorticity before streamfunction inversion. The
+``pv_balanced`` mode filters sampled potential vorticity before Helmholtz
+inversion. The ``momentum`` mode filters sampled velocity components
+directly.
 ``forcing_energy_rate`` is a diffusion scale in the linearized SWE energy
 norm. For white noise it sets the expected increment energy per unit time; for
 OU forcing it sets the long-time diffusion rate. It does not prescribe the
@@ -279,6 +286,18 @@ Generate the distribution-matched control with:
 .. code-block:: console
 
    uv run autosim --config-name=generate_data_swe_crps_deterministic_32
+
+Matched SWE64 datasets
+----------------------
+
+The ``generate_data_swe_crps_64_mixed_k3`` and
+``generate_data_swe_crps_64_vortical_k6`` presets share a 64 by 64 periodic
+grid, viscosity ``1e-4``, forcing bandwidth ``0.7`` and expected kinetic
+energy injection rate ``1.5e-3``. They save 321 frames after spin-up at
+intervals of ``0.25`` and generate 1,000 training, 20 validation and 100 test
+trajectories. Pass ``--cfg job --resolve`` to ``autosim`` with either
+configuration name to inspect the resolved settings. Set
+``dataset.num_workers`` to use the allocated CPUs during generation.
 
 .. automodule:: autosim.experimental.simulations.shallow_water
    :members:

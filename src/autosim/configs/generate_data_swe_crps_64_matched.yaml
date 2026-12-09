@@ -1,0 +1,17 @@
+defaults:
+  - generate_data_swe_crps_64
+  - _self_
+
+simulator:
+  nu: 1.0e-4
+  T: 120.0
+  # Retain 321 states from t=40.0 through t=120.0 at dt_save=0.25.
+  skip_nt: 160
+
+dataset:
+  output_dir: outputs/${now:%Y-%m-%d}/swe_crps_64_matched_${shortuuid:7}
+  n_train: 1000
+  n_valid: 20
+  n_test: 100
+  # Use reproducible per-trajectory seeds even with one CPU worker.
+  num_workers: 1

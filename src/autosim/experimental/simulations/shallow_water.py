@@ -47,7 +47,9 @@ SATURATION_THRESHOLD = 0.01  # stop if this fraction of grid hits clip bounds
 EPS = 1e-10  # small constant for safe div/norms
 MIN_WAVE_SPEED_CFL = 1e-8  # floor for CFL dt; keep conservative to avoid instability
 CORIOLIS_MODES = ("f_plane", "periodic_beta")
-FORCING_TYPES = ("none", "vortical", "balanced", "pv_balanced", "momentum")
+_VELOCITY_ONLY_RING_TYPES = ("vortical", "longitudinal", "mixed")
+_STREAMFUNCTION_FORCING_TYPES = (*_VELOCITY_ONLY_RING_TYPES, "balanced", "pv_balanced")
+FORCING_TYPES = ("none", *_STREAMFUNCTION_FORCING_TYPES, "momentum")
 INITIAL_CONDITIONS = (
     "random",
     "balanced_random_pv",
@@ -255,8 +257,10 @@ class ShallowWater2D(SpatioTemporalSimulator):
             Whether to apply two-thirds spectral dealiasing.
         forcing_type
             Stochastic forcing geometry: ``"none"``, divergence-free
-            ``"vortical"``, geostrophically ``"balanced"``, deformation-aware
-            ``"pv_balanced"``, or unconstrained ``"momentum"`` forcing.
+            ``"vortical"``, curl-free ``"longitudinal"``, equal-energy
+            ``"mixed"`` transverse and longitudinal, geostrophically
+            ``"balanced"``, deformation-aware ``"pv_balanced"``, or
+            unconstrained ``"momentum"`` forcing.
         forcing_energy_rate
             Diffusion scale in the linearized SWE specific-energy norm. For
             white noise it sets the expected increment energy per unit time;
@@ -821,7 +825,7 @@ def _swe_forcing_expected_unit_energy(
     dKy: torch.Tensor,
 ) -> float:
     """Return expected energy before scaling a unit Gaussian forcing draw."""
-    if forcing_type in ("vortical", "balanced", "pv_balanced"):
+    if forcing_type in _STREAMFUNCTION_FORCING_TYPES:
         psi_transfer = _swe_forcing_streamfunction_transfer(
             forcing_type=forcing_type,
             g=g,
@@ -831,7 +835,7 @@ def _swe_forcing_expected_unit_energy(
             K2_inv=K2_inv,
         )
         energy_transfer = 0.5 * psi_transfer.square() * (dKx.square() + dKy.square())
-        if forcing_type != "vortical":
+        if forcing_type not in _VELOCITY_ONLY_RING_TYPES:
             if g > 0:
                 energy_transfer += (
                     0.5 * (g / h_mean) * (f0 / g) ** 2 * psi_transfer.square()
@@ -890,7 +894,7 @@ def _sample_swe_forcing_field(
     def to_phys(field_hat: torch.Tensor) -> torch.Tensor:
         return torch.fft.irfft2(field_hat, s=(nx, ny))
 
-    if forcing_type in ("vortical", "balanced", "pv_balanced"):
+    if forcing_type in _STREAMFUNCTION_FORCING_TYPES:
         scalar_increment_hat = sample_filtered_scalar_hat(
             nx=nx,
             ny=ny,
@@ -907,9 +911,24 @@ def _sample_swe_forcing_field(
             K2_inv=K2_inv,
         )
         psi_increment_hat = psi_transfer * scalar_increment_hat
-        du = to_phys(-1j * dKy * psi_increment_hat)
-        dv = to_phys(1j * dKx * psi_increment_hat)
-        if forcing_type == "vortical":
+        du_hat = -1j * dKy * psi_increment_hat
+        dv_hat = 1j * dKx * psi_increment_hat
+        if forcing_type == "longitudinal":
+            du_hat, dv_hat = -dv_hat, du_hat
+        elif forcing_type == "mixed":
+            independent_hat = psi_transfer * sample_filtered_scalar_hat(
+                nx=nx,
+                ny=ny,
+                dtype=dtype,
+                spectrum=spectrum,
+                mask=mask,
+            )
+            # Orthogonal polarizations keep the single-ring energy normalization.
+            du_hat = (du_hat - 1j * dKx * independent_hat) / math.sqrt(2.0)
+            dv_hat = (dv_hat - 1j * dKy * independent_hat) / math.sqrt(2.0)
+        du = to_phys(du_hat)
+        dv = to_phys(dv_hat)
+        if forcing_type in _VELOCITY_ONLY_RING_TYPES:
             dh = zero
         elif g > 0:
             # Constant-f geostrophic balance: g * grad(dh) = f0 * grad(dpsi).
