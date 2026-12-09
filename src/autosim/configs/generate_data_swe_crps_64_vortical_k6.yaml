@@ -1,5 +1,5 @@
 defaults:
-  - generate_data_swe_crps_64_matched
+  - generate_data_swe_crps_64_forcing_base
   - _self_
 
 simulator:
