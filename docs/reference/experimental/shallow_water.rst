@@ -294,7 +294,7 @@ The ``generate_data_swe_crps_64_mixed_k3`` and
 ``generate_data_swe_crps_64_vortical_k6`` presets share a 64 by 64 periodic
 grid, viscosity ``1e-4``, forcing bandwidth ``0.7`` and expected kinetic
 energy injection rate ``1.5e-3``. They save 321 frames after spin-up at
-intervals of ``0.25`` and generate 1,000 training, 20 validation and 100 test
+intervals of ``0.25`` and generate 1,000 training, 100 validation and 100 test
 trajectories. Pass ``--cfg job --resolve`` to ``autosim`` with either
 configuration name to inspect the resolved settings. Set
 ``dataset.num_workers`` to use the allocated CPUs during generation.

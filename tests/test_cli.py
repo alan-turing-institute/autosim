@@ -372,7 +372,7 @@ def test_swe_crps_64_forcing_dataset_config(
         cfg.dataset.n_train,
         cfg.dataset.n_valid,
         cfg.dataset.n_test,
-    ) == (1000, 20, 100)
+    ) == (1000, 100, 100)
     assert cfg.dataset.ensure_exact_n
     assert not cfg.overwrite
 
