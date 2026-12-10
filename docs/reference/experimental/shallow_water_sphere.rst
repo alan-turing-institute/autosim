@@ -103,6 +103,19 @@ Config                     Family and forcing                                  L
 Dataset 6 follows PlanetSWE, with 40 trajectories (``dataset.n_train=32
 dataset.n_valid=4 dataset.n_test=4``).
 
+The CLI writes each split to ``<split>/data.parquet``, one row per run, in the parquet
+layout read by ``autocast.data.hf_dataset`` and used by
+``alan-turing-aiphys/aiphys-datasets``. With the grid flattened to G points, a row holds
+``h``, ``u_phi`` and ``u_theta`` in ``fields`` of shape (T, G, 3), the Coriolis
+parameter and the orography in ``constant_fields`` of shape (G, 2), and the sampled
+parameters in ``constant_scalars``. The columns ``grid_type`` and ``grid_shape`` describe
+the grid, ``field_names``, ``constant_field_names`` and ``constant_scalar_names`` list
+the names of the channels and of the parameters, and ``source`` and ``run`` record the
+output folder and the index of the run. The other outputs that vary in time,
+``additional_input_fields``, ``forcing_state``, ``periodic_forcing`` and ``baseline``,
+are concatenated along the channels in ``auxiliary_fields``, and ``energy_budget`` is
+stored in ``auxiliary_scalars``, each with a column of names.
+
 The notebook ``examples/experimental/01_05_spherical_shallow_water_benchmark.ipynb``
 runs every family and forcing at a small size.
 

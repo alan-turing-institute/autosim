@@ -32,6 +32,9 @@ spherical = [
     # Grid descriptors and HEALPix are on torch-harmonics main (unreleased v1.0 line).
     # MSVC cannot compile its C++ extension (GCC __restrict__), so not on Windows.
     "torch-harmonics @ git+https://github.com/NVIDIA/torch-harmonics.git@c9bc3b8; python_version >= '3.11' and sys_platform != 'win32'",
+    # The CLI writes the runs as parquet in the layout of autocast's Hugging Face
+    # datasets; the List feature appeared in datasets 4.0.
+    "datasets>=4.0",
 ]
 # ERA5 initial states of the spherical shallow water simulator (WeatherBench2 store),
 # checked with xarray 2026.9, zarr 3.4 and gcsfs 2026.10.
